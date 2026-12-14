@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YA Loops Game | لعبة تدريب C++ — Youssef Alaidy</title>
-<meta name="description" content="لعبة تدريب C++ بالعربي من الأساسيات حتى الحلقات التكرارية والأنماط — Youssef Alaidy">
+<title>YA Structured Programming | لعبة تدريب C++ والـ Loops — Youssef Alaidy</title>
+<meta name="description" content="لعبة تدريب Structured Programming بـ C++ بالعربي: أساسيات وشروط وLoops وأنماط ومراجعة امتحان — Youssef Alaidy">
 <style>
 :root{--bg:#070708;--card:#141416;--card2:#1c1c1f;--red:#e10600;--red2:#ff2a1f;--silver:#c9ccd1;--muted:#9a9da3;--line:#2b2b30;--green:#22c55e;--gold:#f5c518;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -82,6 +82,14 @@ table.trace th{background:#1e1e22;color:var(--silver)}
 .result{text-align:center;padding:34px 18px}
 .result .big{font-size:64px}.result h2{font-size:32px;margin:10px 0 6px}
 .result p{color:var(--muted);line-height:1.9}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.qcard,.level,.stat{animation:fadeUp .35s ease both}.feedback.show{animation:pop .25s ease}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rgba(255,42,31,.65);outline-offset:2px}
+.mistakes{text-align:right;background:#101012;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px auto;max-width:620px;line-height:2;color:var(--silver)}
+.confetti{position:relative;height:0}.confetti i{position:absolute;top:-8px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in both}
+@keyframes fall{to{transform:translateY(190px) rotate(620deg);opacity:0}}
+.hintbox{margin-top:12px;background:rgba(245,197,24,.09);border:1px solid rgba(245,197,24,.45);border-radius:14px;padding:12px 15px;line-height:1.9;color:#ffe9a8}
 @media(max-width:560px){.wrap{padding:12px 12px 44px}.qcard{padding:16px}.stat{min-width:96px;padding:8px 10px}.brand small{display:none}.actions .btn{flex:1}}
 </style>
 </head>
@@ -100,11 +108,11 @@ table.trace th{background:#1e1e22;color:var(--silver)}
     <section class="hero">
       <img class="logo" src="data:image/jpeg;base64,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" alt="شعار YA">
       <h1>لعبة تدريب <span class="red">C++</span><br><span class="silver">من الصفر لحد الـ Loops</span></h1>
-      <p class="sub">٦ مستويات، ٤٨ سؤال: خمّن الناتج، أكمل الكود، تتبّع اللوب خطوة بخطوة، واكتب كود بنفسك. كل إجابة معاها شرح بسيط… الفكرة بسيطة!</p>
+      <p class="sub">٧ مستويات، ٦٤ سؤال Structured Programming: خمّن الناتج، أكمل الكود، تتبّع اللوب خطوة بخطوة، اكتب كود بنفسك، وفي الآخر مراجعة امتحان شاملة. كل إجابة معاها شرح بسيط… الفكرة بسيطة!</p>
       <div class="stats">
         <div class="stat"><b id="totalScore">0</b><span>🏆 مجموع نقاطك</span></div>
-        <div class="stat"><b id="doneLevels">0 / 6</b><span>🎯 مستويات خلصتها</span></div>
-        <div class="stat"><b>48</b><span>❓ سؤال تدريبي</span></div>
+        <div class="stat"><b id="doneLevels">0 / 7</b><span>🎯 مستويات خلصتها</span></div>
+        <div class="stat"><b id="totalQuestions">64</b><span>❓ سؤال تدريبي</span></div>
       </div>
       <div class="controls">
         <label class="switch"><input type="checkbox" id="timerToggle"> ⏱️ مؤقّت ٦٠ ثانية لكل سؤال (اختياري)</label>
@@ -124,6 +132,8 @@ table.trace th{background:#1e1e22;color:var(--silver)}
       <div><b>⌨️ اكتب كود</b>اكتب الحل بنفسك، واللعبة هتراجع البنية والكلمات الأساسية وتوريك الحل النموذجي.</div>
       <div><b>❤️ القلوب</b>عندك ٣ قلوب في كل محاولة، وكل ٣ إجابات صح ورا بعض تكسب قلب زيادة.</div>
       <div><b>⭐ النجوم</b>٥٠٪ نجمة، ٧٥٪ نجمتين، ٩٠٪ تلات نجوم.</div>
+      <div><b>📝 مراجعة الامتحان</b>المستوى السابع أسئلة مخلوطة من المادة كلها لحد الـ Loops والأنماط.</div>
+      <div><b>⌨️ اختصارات</b>اختار برقم ١-٤ من الكيبورد، وEnter للتأكيد أو السؤال اللي بعده.</div>
     </div>
   </main>
 
@@ -134,11 +144,12 @@ table.trace th{background:#1e1e22;color:var(--silver)}
       <span class="pill" id="hudLevel"></span>
       <span class="pill red" id="hudHearts"></span>
       <span class="pill" id="hudScore">🏆 0</span>
+      <span class="pill hidden" id="hudStreak">🔥 0</span>
       <span class="pill hidden" id="hudTimer">⏱️ 60</span>
     </div>
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar hidden" id="timerWrap"><i id="timerBar"></i></div>
-    <div class="qcard" id="qcard"></div>
+    <div class="qcard" id="qcard" aria-live="polite"></div>
   </main>
 
   <!-- RESULT -->
@@ -153,7 +164,7 @@ table.trace th{background:#1e1e22;color:var(--silver)}
 
 <script>
 "use strict";
-/* ============ DATA: 6 levels x 8 questions = 48 ============ */
+/* ============ DATA: 7 levels, 64 questions (48 + 16 exam review) ============ */
 /* type: guess | fill | trace | code ; code questions use checks:[[alt,...],...] */
 const LEVELS=[
 {icon:"🚀",name:"المستوى ١: الأساسيات",desc:"cout و cin، المتغيرات وأنواعها، والعمليات الحسابية.",qs:[
@@ -491,12 +502,125 @@ model:`for (int i = 1; i <= 5; i++) {
     cout << endl;
 }`,
 exp:"اللوب الخارجي بيختار الرقم، والداخلي بيضربه في 1 لـ 5. كده الجدول كله بيتبني سطر سطر. أحسنت يا بطل! 🏆"}
+]},
+{icon:"📝",name:"المستوى ٧: مراجعة الامتحان",desc:"أسئلة مخلوطة من Structured Programming كلها لحد الـ Loops: أولويات، تتبّع، أرقام، وأنماط.",qs:[
+{type:"guess",title:"هيتطبع إيه؟ (أولوية العمليات)",hint:"الضرب بيتنفذ قبل الجمع.",code:`cout << 2 + 3 * 4;`,options:["20","14","24","9"],answer:1,
+exp:"الضرب أقوى من الجمع، فبنحسب 3×4=12 الأول، وبعدين 2+12=14. الأقواس بس هي اللي تغيّر الترتيب."},
+{type:"guess",title:"هيتطبع إيه؟ (x++ و ++x)",hint:"واحدة بتطبع قبل الزيادة، والتانية بتزوّد قبل الطباعة.",code:`int x = 5;
+cout << x++ << " ";
+cout << ++x;`,options:["5 7","6 7","5 6","6 6"],answer:1,
+exp:"x++ بتطبع 5 الأول وبعدين x تبقى 6. وبعدها ++x بتزوّد الأول فتبقى 7 وتتطبع 7."},
+{type:"fill",title:"أكمل الفراغ: متغير يخزن تقدير حرفي",hint:"حرف واحد بين علامتين مفردتين.",code:`____ grade = 'A';`,options:["string","char","int","bool"],answer:1,
+exp:"char بيخزن حرف واحد زي 'A'. أما string فبتخزن نص كامل بين علامتين مزدوجتين."},
+{type:"guess",title:"هيتطبع إيه؟",hint:"وجود رقم عشري واحد بيغيّر نوع القسمة.",code:`cout << 5 / 2.0;`,options:["2","2.5","3","2.0"],answer:1,
+exp:"لأن 2.0 رقم عشري، القسمة بقت عشرية فالناتج 2.5. لو الاتنين int كان الناتج 2."},
+{type:"guess",title:"هيتطبع إيه؟ (شروط متداخلة)",hint:"امشِ على الشرط الخارجي الأول.",code:`int x = 8;
+if (x > 5) {
+    if (x % 2 == 0)
+        cout << "A";
+    else
+        cout << "B";
+} else
+    cout << "C";`,options:["A","B","C","AB"],answer:0,
+exp:"x أكبر من 5 فدخلنا الشرط الخارجي، وهي زوجية فالشرط الداخلي صح ويتطبع A."},
+{type:"fill",title:"أكمل الفراغ: اطبع الفردي بس وعدّي الزوجي",hint:"كلمة بتعدّي باقي الدورة الحالية بس.",code:`for (int i = 1; i <= 10; i++) {
+    if (i % 2 == 0) ____;
+    cout << i << " ";
+}`,options:["break","continue","return 0","i++"],answer:1,
+exp:"continue بتعدّي باقي الدورة الحالية وتروح للي بعدها. أما break فبتوقف اللوب كله."},
+{type:"trace",title:"تتبّع: مجموع أرقام العدد 123 هيطلع كام؟",hint:"%10 بتجيب آخر رقم، و /10 بتشيله.",code:`int n = 123, sum = 0;
+while (n > 0) {
+    sum += n % 10;
+    n /= 10;
+}
+cout << sum;`,options:["123","6","321","3"],answer:1,
+exp:"بناخد الأرقام من اليمين: 3 ثم 2 ثم 1، ومجموعهم 6. كل دورة n بتقصر رقم."},
+{type:"code",title:"اكتب كود يعدّ أرقام عدد صحيح",text:"اقرأ n، وبـ while عدّ أرقامه (مثال: 507 فيه 3 أرقام)، واطبع العدد.",hint:"كل مرة اقسم على 10 وزوّد العدّاد.",checks:[["while"],["count"],["/10","/=10"],["cout"]],
+model:`int n, count = 0;
+cin >> n;
+if (n == 0) count = 1;
+while (n > 0) {
+    count++;
+    n /= 10;
+}
+cout << count;`,
+exp:"كل قسمة على 10 بتشيل رقم، فعدد مرات القسمة هو عدد الأرقام. الصفر حالة خاصة: رقم واحد."},
+{type:"code",title:"اكتب كود يجيب أكبر رقم من 10 أرقام",text:"بـ for اقرأ 10 أرقام، واحتفظ بالأكبر في max، واطبعه في الآخر.",hint:"قارن كل رقم جديد بالـ max الحالي.",checks:[["for"],["cin"],["max"],["if"],["cout"]],
+model:`int n, max;
+cin >> max;
+for (int i = 2; i <= 10; i++) {
+    cin >> n;
+    if (n > max)
+        max = n;
+}
+cout << max;`,
+exp:"بنبدأ بأول رقم كأكبر قيمة مؤقتًا، وكل رقم أكبر منه بياخد مكانه."},
+{type:"guess",title:"هيتطبع إيه؟ (break جوه for)",hint:"اللوب بيقف أول ما i توصل 4.",code:`for (int i = 1; i <= 10; i++) {
+    if (i == 4) break;
+    cout << i << " ";
+}`,options:["1 2 3","1 2 3 4","4 5 6","1 2 3 5 6"],answer:0,
+exp:"عند i=4 بيتنفذ break قبل الطباعة، فاللي اتطبع 1 2 3 بس واللوب وقف."},
+{type:"fill",title:"أكمل الفراغ: مثلث كل سطر بيكرر رقم السطر",hint:"الشكل: 1 ثم 22 ثم 333.",code:`for (int i = 1; i <= 4; i++) {
+    for (int j = 1; j <= i; j++)
+        cout << ____;
+    cout << endl;
+}`,options:["j","i","*","i + j"],answer:1,
+exp:"بنطبع i نفسه كل مرة، فالسطر التالت مثلًا بيطبع 333. لو طبعنا j كان الشكل 123."},
+{type:"code",title:"اكتب كود: مضاعفات 3 لحد n وعدّها",text:"اقرأ n، واطبع مضاعفات 3 من 3 لحد n، وفي الآخر اطبع عددها.",hint:"امشِ بخطوة 3 أو افحص %3.",checks:[["for"],["count"],["i+=3","%3","% 3"],["cout"]],
+model:`int n, count = 0;
+cin >> n;
+for (int i = 3; i <= n; i += 3) {
+    cout << i << " ";
+    count++;
+}
+cout << endl << count;`,
+exp:"بنبدأ من أول مضاعفة ونمشي بخطوة 3، وكل طبعة بنزوّد العدّاد."},
+{type:"code",title:"اكتب كود يعكس رقم (Reverse)",text:"اقرأ n واعكسه بـ while (مثال: 123 تبقى 321)، واطبع الناتج.",hint:"ابني الرقم الجديد: rev = rev*10 + آخر رقم.",checks:[["while"],["rev"],["%10","% 10"],["*10"],["cout"]],
+model:`int n, rev = 0;
+cin >> n;
+while (n > 0) {
+    rev = rev * 10 + n % 10;
+    n /= 10;
+}
+cout << rev;`,
+exp:"كل دورة بنزق الرقم المعكوس خانة شمال بالضرب في 10 ونحط الرقم الجديد في الآحاد."},
+{type:"trace",title:"تتبّع: كام مرة هيتنفذ جسم اللوب؟",hint:"عدّ قيم i اللي الشرط عندها صح.",code:`int i = 2, count = 0;
+while (i <= 20) {
+    count++;
+    i *= 2;
+}
+cout << count;`,options:["3","4","5","10"],answer:1,
+exp:"i بتاخد 2 ثم 4 ثم 8 ثم 16، وبعدها 32 فالشرط يبقى غلط. يعني الجسم اتنفذ 4 مرات."},
+{type:"code",title:"اكتب كود: متوسط أرقام موجبة لحد إدخال 0",text:"اقرأ أرقام واجمعها وعدّها لحد ما يدخل 0، وبعدين اطبع المتوسط كرقم عشري.",hint:"محتاج sum و count، والقسمة على count كـ double.",checks:[["while","do"],["sum"],["count"],["cout"]],
+model:`int n, sum = 0, count = 0;
+cin >> n;
+while (n != 0) {
+    sum += n;
+    count++;
+    cin >> n;
+}
+if (count > 0)
+    cout << (double)sum / count;`,
+exp:"المتوسط = المجموع على العدد. بنحوّل sum لـ double عشان الكسر ميضيعش، وبنتأكد إن فيه أرقام أصلًا."},
+{type:"code",title:"تحدي الامتحان: مجموع الزوجي وعدد الفردي من 1 لـ n",text:"اقرأ n، وبـ for احسب مجموع الأرقام الزوجية وعدد الأرقام الفردية، واطبعهم.",hint:"شرط واحد بـ %2 بيفرّق بين الاتنين.",checks:[["for"],["%2","% 2"],["sum"],["count"],["cout"]],
+model:`int n, sum = 0, count = 0;
+cin >> n;
+for (int i = 1; i <= n; i++) {
+    if (i % 2 == 0)
+        sum += i;
+    else
+        count++;
+}
+cout << sum << " " << count;`,
+exp:"كل رقم يا إما زوجي فيتضاف للمجموع، يا فردي فيزوّد العدّاد. ده سؤال امتحان كلاسيكي بيجمع for مع if. بالتوفيق يا بطل! 📝"}
 ]}
+
 ];
 
 /* ============ STATE ============ */
 const KEY="ya_loops_v1";
 let save=JSON.parse(localStorage.getItem(KEY)||'{"unlocked":1,"best":{},"stars":{}}');
+if(save.best&&save.best[5]!==undefined&&save.unlocked<7)save.unlocked=7; /* فتح مراجعة الامتحان لمن خلّص المستوى السادس قبل التحديث */
 let cur=null; // {level,idx,score,hearts,streak,answered,timerId,timeLeft,selected,codeChecked}
 const $=id=>document.getElementById(id);
 const TYPE_LABEL={guess:"🔮 خمّن الناتج",fill:"🧩 أكمل الفراغ",trace:"👣 تتبّع اللوب",code:"⌨️ اكتب كود"};
@@ -514,7 +638,8 @@ function renderHome(){
   $("home").classList.remove("hidden");$("game").classList.add("hidden");$("result").classList.add("hidden");
   const total=Object.values(save.best).reduce((a,b)=>a+b,0);
   $("totalScore").textContent=total;
-  $("doneLevels").textContent=Object.keys(save.best).length+" / 6";
+  $("doneLevels").textContent=Object.keys(save.best).length+" / "+LEVELS.length;
+  $("totalQuestions").textContent=LEVELS.reduce((a,l)=>a+l.qs.length,0);
   $("levels").innerHTML=LEVELS.map((lv,i)=>{
     const locked=i+1>save.unlocked, st=save.stars[i]||0, best=save.best[i];
     return `<button class="level" ${locked?"disabled":""} onclick="startLevel(${i})">
@@ -530,7 +655,7 @@ function resetProgress(){if(confirm("متأكد؟ هيتمسح تقدمك ونج
 function quitLevel(){stopTimer();renderHome();}
 
 function startLevel(i){
-  cur={level:i,idx:0,score:0,hearts:3,streak:0,correct:0,answered:false,selected:-1,codeChecked:false,timerId:null,timeLeft:60};
+  cur={level:i,idx:0,score:0,hearts:3,streak:0,correct:0,wrong:[],answered:false,selected:-1,codeChecked:false,timerId:null,timeLeft:60};
   $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
   window.scrollTo({top:0});renderQ();
 }
@@ -539,7 +664,9 @@ function hud(){
   $("hudLevel").textContent=lv.icon+" "+lv.name.split(":")[0]+" · سؤال "+(cur.idx+1)+"/"+lv.qs.length;
   $("hudHearts").textContent="❤️".repeat(Math.max(cur.hearts,0))||"💔";
   $("hudScore").textContent="🏆 "+cur.score;
-  $("progBar").style.width=(cur.idx/lv.qs.length*100)+"%";
+  $("hudStreak").classList.toggle("hidden",cur.streak<2);
+  $("hudStreak").textContent="🔥 "+cur.streak+" ورا بعض";
+  $("progBar").style.width=((cur.idx+(cur.answered?1:0))/lv.qs.length*100)+"%";
 }
 function stopTimer(){if(cur&&cur.timerId){clearInterval(cur.timerId);cur.timerId=null;}}
 function startTimer(){
@@ -587,9 +714,16 @@ function renderQ(){
       `<button class="opt" ${ltr?'dir="ltr"':""} onclick="pick(${i})" id="opt${i}">${esc(o)}</button>`).join("")+"</div>";
     h+=`<div class="actions"><button class="btn" id="checkBtn" onclick="answerMCQ(cur.selected)" disabled>✔️ تأكيد الإجابة</button></div>`;
   }
+  h+=`<div class="actions"><button class="btn ghost" id="hintBtn" onclick="showHint()">💡 تلميح</button></div><div id="hintBox"></div>`;
   h+=`<div class="feedback" id="fb"></div>
       <div class="actions hidden" id="nextRow"><button class="btn" onclick="nextQ()">${cur.idx+1<lv.qs.length?"السؤال اللي بعده ←":"شوف النتيجة 🏁"}</button></div>`;
   $("qcard").innerHTML=h;startTimer();
+}
+function showHint(){
+  const q=LEVELS[cur.level].qs[cur.idx];
+  const generic={guess:"امشِ على الكود سطر سطر واكتب قيمة كل متغير على ورقة.",fill:"اسأل نفسك: إيه اللي يخلي الشرط أو اللوب يشتغل صح ويقف في الوقت الصح؟",trace:"اعمل جدول صغير لقيم المتغيرات بعد كل دورة.",code:"ابدأ بالمتغيرات، بعدين اللوب أو الشرط، وفي الآخر الطباعة."};
+  $("hintBox").innerHTML=`<div class="hintbox">💡 ${esc(q.hint||generic[q.type]||"ركّز في أول سطرين من الكود.")}</div>`;
+  const b=$("hintBtn");if(b)b.disabled=true;
 }
 function pick(i){
   if(cur.answered)return;cur.selected=i;
@@ -606,7 +740,9 @@ function award(points,ok){
   if(ok){cur.correct++;cur.streak++;cur.score+=points;
     if($("timerToggle").checked&&cur.timeLeft>0)cur.score+=Math.min(cur.timeLeft,30);
     if(cur.streak%3===0&&cur.hearts<5)cur.hearts++;}
-  else{cur.streak=0;cur.hearts--;}
+  else{cur.streak=0;cur.hearts--;
+    const q=LEVELS[cur.level].qs[cur.idx];
+    if(q&&!cur.wrong.includes(q.title))cur.wrong.push(q.title);}
   hud();
 }
 function answerMCQ(sel,timeout){
@@ -677,13 +813,17 @@ function finishLevel(completed){
   }
   $("game").classList.add("hidden");$("result").classList.remove("hidden");
   const last=cur.level===LEVELS.length-1;
+  const confetti=passed?`<div class="confetti">${Array.from({length:26},(_,i)=>`<i style="inset-inline-start:${(i*37)%100}%;background:${["#e10600","#f5c518","#c9ccd1","#22c55e"][i%4]};animation-delay:${(i%9)*0.12}s"></i>`).join("")}</div>`:"";
+  const mistakes=cur.wrong.length?`<div class="mistakes"><b>📌 راجع دول قبل الامتحان:</b><br>${cur.wrong.map(t=>"• "+esc(t)).join("<br>")}</div>`:`<div class="mistakes">🌟 مفيش غلطات في المحاولة دي. جاهز للامتحان!</div>`;
   $("resultCard").innerHTML=`
-    <div class="big">${!completed?"💔":passed?(last?"🏆":"🎉"):"💪"}</div>
+    ${confetti}<div class="big">${!completed?"💔":passed?(last?"🏆":"🎉"):"💪"}</div>
     <h2>${!completed?"خلصت القلوب!":passed?(last?"خلصت اللعبة كلها يا بطل!":"أحسنت! فتحت المستوى اللي بعده"):"قربت! محتاج ٥٠٪ على الأقل"}</h2>
     <div class="stars" style="font-size:34px">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
     <p>نتيجتك: <b style="color:#fff">${cur.score} / ${max}</b> نقطة (${Math.round(pct*100)}٪)<br>
     إجابات صح: ${cur.correct} من ${lv.qs.length} · قلوب فاضلة: ${"❤️".repeat(Math.max(cur.hearts,0))||"—"}</p>
+    ${mistakes}
     <div class="actions" style="justify-content:center">
+      <button class="btn ghost" onclick="shareResult()">📤 شارك نتيجتك</button>
       <button class="btn ghost" onclick="startLevel(${cur.level})">↺ العب المستوى تاني</button>
       ${passed&&!last?`<button class="btn" onclick="startLevel(${cur.level+1})">المستوى اللي بعده ←</button>`:""}
       <button class="btn ${passed&&!last?"ghost":""}" onclick="goHome()">🗺️ خريطة المستويات</button>
@@ -691,6 +831,23 @@ function finishLevel(completed){
     <p style="margin-top:18px">عايز تكمل تعلم؟ تابعني على <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener" style="color:var(--silver);font-weight:800">تيليجرام @youssef_alaidy ✈️</a></p>`;
   window.scrollTo({top:0});
 }
+function shareResult(){
+  const lv=LEVELS[cur.level];
+  const text=`جبت ${cur.score} نقطة في ${lv.name} من لعبة YA Structured Programming 🎮 جرّبها: ${location.href}`;
+  if(navigator.share)navigator.share({title:"YA Structured Programming",text,url:location.href}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("اتنسخت النتيجة، الصقها لزمايلك 📤"));
+}
+document.addEventListener("keydown",e=>{
+  if(!cur||$("game").classList.contains("hidden"))return;
+  if(/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+  if(e.key==="Enter"&&document.activeElement.tagName==="BUTTON")return;
+  const q=LEVELS[cur.level].qs[cur.idx];
+  if(e.key>="1"&&e.key<="4"&&q.type!=="code"&&!cur.answered)pick(q.traceTable?Number(e.key):Number(e.key)-1);
+  else if(e.key==="Enter"){
+    if(cur.answered)nextQ();
+    else if(q.type!=="code"&&cur.selected>=0)answerMCQ(cur.selected);
+  }
+});
 renderHome();
 </script>
 </body>

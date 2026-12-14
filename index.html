@@ -669,7 +669,7 @@ exp:"اللوب الخارجي بيختار الرقم، والداخلي بيض
 exp:"الضرب أقوى من الجمع، فبنحسب 3×4=12 الأول، وبعدين 2+12=14. الأقواس بس هي اللي تغيّر الترتيب."},
 {type:"guess",title:"هيتطبع إيه؟ (x++ و ++x)",hint:"واحدة بتطبع قبل الزيادة، والتانية بتزوّد قبل الطباعة.",code:`int x = 5;
 cout << x++ << " ";
-cout << ++x;`,options:["5 7","6 7","5 6","6 6"],answer:1,
+cout << ++x;`,options:["5 7","6 7","5 6","6 6"],answer:0,
 exp:"x++ بتطبع 5 الأول وبعدين x تبقى 6. وبعدها ++x بتزوّد الأول فتبقى 7 وتتطبع 7."},
 {type:"fill",title:"أكمل الفراغ: متغير يخزن تقدير حرفي",hint:"حرف واحد بين علامتين مفردتين.",code:`____ grade = 'A';`,options:["string","char","int","bool"],answer:1,
 exp:"char بيخزن حرف واحد زي 'A'. أما string فبتخزن نص كامل بين علامتين مزدوجتين."},
@@ -866,7 +866,7 @@ function renderQ(){
     <button class="btn ghost" onclick="revealCode(false)">👀 شوف الحل النموذجي</button></div>
     <div id="codeArea"></div>`;
   }else{
-    const ltr=q.options.some(o=>/[A-Za-z]/.test(o)&&!/[\u0600-\u06FF]/.test(o));
+    const ltr=q.options.some(o=>/[A-Za-z]/.test(o)&&(!/[\u0600-\u06FF]/.test(o)||o.includes("=")));
     h+=`<div class="options">`+q.options.map((o,i)=>
       `<button class="opt" ${ltr?'dir="ltr"':""} onclick="pick(${i})" id="opt${i}">${esc(o)}</button>`).join("")+"</div>";
     h+=`<div class="actions"><button class="btn" id="checkBtn" onclick="answerMCQ(cur.selected)" disabled>✔️ تأكيد الإجابة</button></div>`;

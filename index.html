@@ -90,6 +90,25 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
 .confetti{position:relative;height:0}.confetti i{position:absolute;top:-8px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in both}
 @keyframes fall{to{transform:translateY(190px) rotate(620deg);opacity:0}}
 .hintbox{margin-top:12px;background:rgba(245,197,24,.09);border:1px solid rgba(245,197,24,.45);border-radius:14px;padding:12px 15px;line-height:1.9;color:#ffe9a8}
+
+/* info / review */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;line-height:1.9;color:var(--silver);font-size:14.5px}
+.rcard h3{margin:0 0 8px;color:#fff;font-size:18px}
+.rcard ul{margin:6px 0;padding-inline-start:20px}
+.rcard li{margin:5px 0}
+.rcard code{direction:ltr;unicode-bidi:embed;background:#0a0a0c;border:1px solid #2e2e34;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;color:#ffd7d4;font-size:13.5px}
+.rcard pre.code{font-size:13.5px;padding:12px;margin:10px 0}
+.rcard .trap{color:#ffb3ae;font-weight:800}
+.rcard .ok{color:#7ee2a0;font-weight:800}
+details.rcard summary{cursor:pointer;color:#fff;font-weight:900;font-size:17px;list-style:none}
+details.rcard summary::-webkit-details-marker{display:none}
+details.rcard summary::after{content:" ▾";color:var(--red2)}
+details.rcard[open] summary::after{content:" ▴"}
+.checklist{list-style:none;padding:0!important}
+.checklist li{padding-inline-start:4px}
+.exam-banner{background:linear-gradient(135deg,rgba(225,6,0,.18),rgba(245,197,24,.08));border:1px solid rgba(225,6,0,.5);border-radius:var(--radius);padding:18px;line-height:2;color:var(--silver);margin-bottom:14px}
+.exam-banner b{color:#fff}
 @media(max-width:560px){.wrap{padding:12px 12px 44px}.qcard{padding:16px}.stat{min-width:96px;padding:8px 10px}.brand small{display:none}.actions .btn{flex:1}}
 </style>
 </head>
@@ -108,7 +127,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
     <section class="hero">
       <img class="logo" src="data:image/jpeg;base64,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" alt="شعار YA">
       <h1>لعبة تدريب <span class="red">C++</span><br><span class="silver">من الصفر لحد الـ Loops</span></h1>
-      <p class="sub">٧ مستويات، ٦٤ سؤال Structured Programming: خمّن الناتج، أكمل الكود، تتبّع اللوب خطوة بخطوة، اكتب كود بنفسك، وفي الآخر مراجعة امتحان شاملة. كل إجابة معاها شرح بسيط… الفكرة بسيطة!</p>
+      <p class="sub">٧ مستويات، ٦٤ سؤال Structured Programming: خمّن الناتج، أكمل الكود، تتبّع اللوب خطوة بخطوة، اكتب كود بنفسك، وفي الآخر مراجعة امتحان شاملة، وتحت هتلاقي قسم معلومات ومراجعة فيه ملخص الدروس والفخاخ. كل إجابة معاها شرح بسيط… الفكرة بسيطة!</p>
       <div class="stats">
         <div class="stat"><b id="totalScore">0</b><span>🏆 مجموع نقاطك</span></div>
         <div class="stat"><b id="doneLevels">0 / 7</b><span>🎯 مستويات خلصتها</span></div>
@@ -116,6 +135,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
       </div>
       <div class="controls">
         <label class="switch"><input type="checkbox" id="timerToggle"> ⏱️ مؤقّت ٦٠ ثانية لكل سؤال (اختياري)</label>
+        <a class="btn" href="#reviewSection" style="text-decoration:none">📚 معلومات ومراجعة</a>
         <button class="btn ghost" onclick="resetProgress()">↺ تصفير التقدم</button>
       </div>
     </section>
@@ -123,6 +143,147 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rg
     <h2 class="section-title">🗺️ خريطة المستويات</h2>
     <p class="section-sub">خلّص كل مستوى بنسبة ٥٠٪ على الأقل عشان تفتح اللي بعده. تقدمك بيتحفظ تلقائيًا على جهازك.</p>
     <div class="levels" id="levels"></div>
+
+
+    <h2 class="section-title" id="reviewSection">📚 معلومات ومراجعة — قبل ما تلعب وبعد ما تخلص</h2>
+    <p class="section-sub">ملخص المادة كلها لحد الـ Loops في مكان واحد: اقرا الدرس، جرّب المستوى، وارجع هنا قبل الامتحان. الفكرة بسيطة!</p>
+
+    <div class="exam-banner">⏰ <b>خطة مراجعة سريعة قبل الامتحان:</b> ١) اقرا «الفخاخ» تحت (٥ دقايق) ← ٢) العب المستوى السابع «مراجعة الامتحان» ← ٣) راجع قائمة «📌 راجع دول» اللي هتطلع لك في النتيجة ← ٤) اقرا «قبل ما تسلّم» في آخر الصفحة. كده غطيت المادة كلها.</div>
+
+    <div class="review-grid">
+      <details class="rcard" open>
+        <summary>🚀 ١) الأساسيات — cout وcin والمتغيرات</summary>
+        <ul>
+          <li><code>cout &lt;&lt; x;</code> بيطبع، و<code>cin &gt;&gt; x;</code> بيقرأ من المستخدم. الاتجاه بيفرق!</li>
+          <li><code>endl</code> أو <code>"\n"</code> = سطر جديد.</li>
+          <li>الأنواع: <code>int</code> عدد صحيح، <code>double</code> عدد عشري، <code>char</code> حرف واحد بين علامتين مفردتين <code>'A'</code>، و<code>string</code> نص بين علامتين مزدوجتين <code>"Ali"</code>.</li>
+          <li>لازم تعرّف المتغير قبل ما تستخدمه، واسمه ما يبدأش برقم وما فيهوش مسافات.</li>
+          <li>العمليات: <code>+ - * / %</code> — وباقي القسمة <code>%</code> بيشتغل مع <code>int</code> بس.</li>
+          <li>أولوية العمليات: الأقواس، ثم <code>* / %</code>، ثم <code>+ -</code> — ومن الشمال لليمين لو نفس الأولوية.</li>
+          <li>اختصارات: <code>x += 5;</code> يعني <code>x = x + 5;</code>، و<code>x++</code> يعني زوّد واحد.</li>
+        </ul>
+        <pre class="code">int age;
+cout &lt;&lt; "Enter age: ";
+cin &gt;&gt; age;
+cout &lt;&lt; "Age = " &lt;&lt; age &lt;&lt; endl;</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🔀 ٢) الشروط — if وswitch</summary>
+        <ul>
+          <li><code>if / else if / else</code>: أول شرط صح بيتنفذ، والباقي بيتلغي.</li>
+          <li>المقارنات: <code>== != &lt; &gt; &lt;= &gt;=</code> — و<span class="trap">الفخ الأشهر: <code>=</code> إسناد و<code>==</code> مقارنة</span>. <code>if (x = 5)</code> دايمًا صح وبيغيّر قيمة x!</li>
+          <li>المنطق: <code>&amp;&amp;</code> لازم الشرطين صح، <code>||</code> واحد يكفي، <code>!</code> بيعكس. الأولوية: <code>!</code> ثم المقارنات ثم <code>&amp;&amp;</code> ثم <code>||</code>.</li>
+          <li>العدد الزوجي: <code>n % 2 == 0</code>، والفردي باقي قسمته 1.</li>
+          <li><code>switch</code> مناسب لما تقارن قيمة واحدة باحتمالات ثابتة — و<span class="trap">نسيان <code>break</code> بيكمّل تنفيذ الحالات اللي بعدها</span> (fall-through)، و<code>default</code> للي مش متغطي.</li>
+          <li>شروط متداخلة (if جوّه if): الشرط الداخلي ما بيتنفذش غير لو الخارجي صح.</li>
+        </ul>
+        <pre class="code">if (grade &gt;= 90) cout &lt;&lt; "A";
+else if (grade &gt;= 80) cout &lt;&lt; "B";
+else cout &lt;&lt; "C";</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🔁 ٣) while — كرر طول ما الشرط صح</summary>
+        <ul>
+          <li>بيختبر الشرط <b>قبل</b> كل مرة — فممكن ما يتنفذش ولا مرة لو الشرط غلط من الأول.</li>
+          <li>٣ حاجات لازمين: بداية برّه اللوب، شرط، وخطوة جوّه اللوب تقرّبك من النهاية — وإلا <span class="trap">لوب لا نهائي</span>.</li>
+          <li>ممتاز لما عدد المرات مش معروف: «اقرا أرقام لحد ما يدخل صفر» (sentinel).</li>
+          <li>نمط الـ sentinel: اقرأ مرة، وطول ما القيمة مش صفر: عالِجها واقرأ تاني.</li>
+        </ul>
+        <pre class="code">int i = 1;          // بداية
+while (i &lt;= 5) {    // شرط
+    cout &lt;&lt; i &lt;&lt; " ";
+    i++;            // خطوة
+} // يطبع: 1 2 3 4 5</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🔂 ٤) do-while — نفّذ مرة على الأقل</summary>
+        <ul>
+          <li>الجسم بيتنفذ <b>مرة واحدة على الأقل</b>، والشرط بيتختبر في الآخر — وبيخلص بـ <code>;</code> <span class="trap">(نسيانها خطأ مشهور)</span>.</li>
+          <li>مثالي للقوائم التفاعلية والتحقق من الإدخال: «اطلب رقم بين 1 و100 لحد ما يدخل صح».</li>
+        </ul>
+        <pre class="code">int n;
+do {
+    cout &lt;&lt; "1 to 100: ";
+    cin &gt;&gt; n;
+} while (n &lt; 1 || n &gt; 100);</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🎯 ٥) for — لما عدد المرات معروف</summary>
+        <ul>
+          <li><code>for (بداية; شرط; خطوة)</code>: البداية مرة واحدة، الشرط قبل كل مرة، الخطوة بعد كل مرة.</li>
+          <li>عدّ المرات: <code>for (int i = 0; i &lt; 10; i++)</code> بيتكرر ١٠ مرات (من 0 لحد 9). <span class="trap">فخ الـ off-by-one: <code>i &lt;= 10</code> يعني ١١ مرة</span>.</li>
+          <li>ينفع تنقص: <code>for (int i = 10; i &gt;= 1; i--)</code>، أو تزود بخطوتين: <code>i += 2</code>.</li>
+          <li><code>break</code> بيطلع من اللوب خالص، و<code>continue</code> بيعدّي باقي المرة دي ويكمل اللي بعدها.</li>
+        </ul>
+        <pre class="code">int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+    sum += i;
+cout &lt;&lt; sum; // 55</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🏆 ٦) اللوبس المتداخلة والأنماط</summary>
+        <ul>
+          <li>لوب جوّه لوب: اللي جوّه بيخلّص <b>كل</b> مراته مع كل مرة واحدة من اللي برّه.</li>
+          <li>الأنماط: اللوب الخارجي = الصفوف، والداخلي = اللي في الصف، وبعد الداخلي <code>cout &lt;&lt; endl;</code>.</li>
+          <li>مثلث النجوم: الصف رقم <code>i</code> فيه <code>i</code> نجمة — فشرط الداخلي <code>j &lt;= i</code>.</li>
+          <li>جدول الضرب الكامل وFloyd نفس الفكرة: عدّاد بيزيد جوّه الداخلي.</li>
+        </ul>
+        <pre class="code">for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= i; j++)
+        cout &lt;&lt; "*";
+    cout &lt;&lt; endl;
+}
+// *
+// **
+// ***</pre>
+      </details>
+
+      <div class="rcard">
+        <h3>🪤 فخاخ بتتكرر في الامتحان</h3>
+        <ul>
+          <li><code>5 / 2</code> = <span class="trap">2</span> (int ÷ int بيقص الكسر)، لكن <code>5 / 2.0</code> = <span class="ok">2.5</span>. و<code>5 % 2</code> = 1.</li>
+          <li><code>x++</code> بيستخدم القيمة القديمة وبعدين يزوّد، و<code>++x</code> بيزوّد الأول. لو <code>x = 5</code> وطبعت <code>x++</code> هيطبع 5 وبعدها x تبقى 6.</li>
+          <li><code>if (x = 5)</code> إسناد مش مقارنة — دايمًا صح.</li>
+          <li>المتوسط: <code>sum / count</code> لو الاتنين int هيطلع int — خلّي واحد <code>double</code> أو اقسم على <code>count * 1.0</code>.</li>
+          <li>نسيان <code>;</code> في آخر السطر، أو <code>break</code> في switch، أو <code>;</code> بعد do-while.</li>
+          <li>لوب لا نهائي: نسيت خطوة التزويد، أو الشرط عمره ما هيبقى غلط.</li>
+          <li>تهيئة غلط: المجموع يبدأ من 0، والمضروب وحاصل الضرب يبدأوا من 1 <span class="trap">(لو بدأت المضروب بصفر الناتج صفر دايمًا)</span>.</li>
+          <li>طباعة النتيجة جوّه اللوب بدل بعد ما يخلص.</li>
+        </ul>
+      </div>
+
+      <div class="rcard">
+        <h3>🧾 وصفات جاهزة — احفظ الشكل</h3>
+        <ul>
+          <li><b>مجموع وعداد:</b> <code>sum = 0</code> و<code>count = 0</code> برّه اللوب، زوّد جوّه، اطبع بعد اللوب.</li>
+          <li><b>أكبر رقم:</b> ابدأ <code>max</code> بأول قيمة، وكل مرة <code>if (n &gt; max) max = n;</code></li>
+          <li><b>المضروب:</b> <code>fact = 1</code> واضرب من 1 لحد n.</li>
+          <li><b>القوة من غير pow:</b> اضرب الأساس في نفسه عدد مرات الأس.</li>
+          <li><b>أرقام العدد:</b> <code>n % 10</code> آخر رقم، و<code>n / 10</code> بيقصّه — عدّ الأرقام ومجموعها وعكس الرقم كلهم مبنيين على دول.</li>
+          <li><b>عدد أولي:</b> جرّب القسمة من 2 لحد n-1، لو باقي القسمة صفر مرة واحدة يبقى مش أولي (واستخدم <code>break</code>).</li>
+          <li><b>مضاعفات 3:</b> الشرط <code>i % 3 == 0</code> وعدّها بعدّاد.</li>
+        </ul>
+      </div>
+
+      <div class="rcard">
+        <h3>✅ قبل ما تسلّم — قائمة التحقق</h3>
+        <ul class="checklist">
+          <li>☐ تتبّعت الكود بإيدك على ورقة بقيم صغيرة؟</li>
+          <li>☐ عدّيت مرات تنفيذ اللوب بالظبط (مش مرة زيادة ولا ناقصة)؟</li>
+          <li>☐ الشرط هيبقى غلط إمتى؟ اللوب هيقف فعلًا؟</li>
+          <li>☐ لو الإدخال صفر أو سالب أو أول قيمة هي قيمة الإيقاف — هيحصل إيه؟</li>
+          <li>☐ المتغيرات متهيأة صح (sum بصفر، fact بواحد)؟</li>
+          <li>☐ النتيجة بتتطبع بعد اللوب مش جوّاه؟</li>
+          <li>☐ كل قوس فتحته قفلته، وكل سطر مخلّص بـ <code>;</code>؟</li>
+        </ul>
+        <p>خلصت؟ العب <b>المستوى السابع: مراجعة الامتحان</b> فوق واختبر نفسك 🔥</p>
+      </div>
+    </div>
 
     <h2 class="section-title">🎮 إزاي تلعب؟</h2>
     <div class="how">

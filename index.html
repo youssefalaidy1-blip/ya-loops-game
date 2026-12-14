@@ -60,7 +60,7 @@ footer a{color:var(--silver);font-weight:800;text-decoration:none}footer a:hover
 .qtitle{font-size:clamp(19px,3.4vw,25px);margin:12px 0 6px;line-height:1.6}
 .qtext{color:var(--silver);line-height:1.9;margin:0 0 14px;white-space:pre-line}
 pre.code{direction:ltr;text-align:left;background:#0a0a0c;border:1px solid #2e2e34;border-inline-start:4px solid var(--red);border-radius:14px;padding:16px;overflow-x:auto;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:15px;line-height:1.65;color:#e8e8ea;margin:12px 0}
-pre.code .kw{color:#ff5a50;font-weight:700}pre.code .num{color:#f5c518}pre.code .str{color:#7ee2a0}
+pre.code .kw{color:#ff5a50;font-weight:700}pre.code .num{color:#f5c518}pre.code .str{color:#7ee2a0}pre.code .com{color:#8b8e96;font-style:italic}pre.code .pre{color:#c9a7ff}
 .options{display:grid;gap:10px;margin-top:14px}
 .opt{text-align:right;background:#101012;border:1.5px solid var(--line);color:#f4f4f5;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.7;transition:.12s;white-space:pre-line}
 .opt[dir=ltr]{text-align:left;font-family:ui-monospace,Consolas,monospace}
@@ -443,8 +443,8 @@ exp:"بننزل لتحت فبننقص واحد كل دورة بـ i--. لو عم
 while (i <= 4) {
     sum += i;
     i++;
-}`,options:[["i","sum"],["1","0"],["2","1"],["3","3"],["4","6"],["5","10"]],answer:4,traceTable:true,
-exp:"بنجمع 1+2+3+4=10. الجدول الصح هو اللي بيوري sum بتكبر كل دورة لحد 10 و i توصل 5 فيقف اللوب."},
+}`,options:["sum = 6 و i = 4","sum = 10 و i = 5","sum = 10 و i = 4","sum = 15 و i = 5"],answer:1,
+exp:"بنجمع 1+2+3+4=10. بعد آخر دورة i بتزيد وتبقى 5، فالشرط i<=4 يبقى غلط واللوب يقف."},
 {type:"guess",title:"حاصل ضرب الأرقام من 1 لـ 5 هيطلع كام؟",code:`int i = 1, product = 1;
 while (i <= 5) {
     product *= i;
@@ -521,7 +521,7 @@ do {
 } while (n >= 0);
 cout << sum;`,
 exp:"do-while مناسبة هنا لأننا لازم نقرأ رقم واحد على الأقل قبل ما نقرر نكمل ولا لأ."},
-{type:"code",title:"اكتب كود: مجموع الزوجي والفردي من 1 لـ 50",text:"بـ do-while امشِ من 1 لـ 50، واجمع الزوجي في evenSum والفردي في oddSum، واطبعهم.",checks:[["do"],["while"],["%2","% 2"],["even","odd"],["cout"]],
+{type:"code",title:"اكتب كود: مجموع الزوجي والفردي من 1 لـ 50",text:"بـ do-while امشِ من 1 لـ 50، واجمع الزوجي في evenSum والفردي في oddSum، واطبعهم.",checks:[["do"],["while"],["%2","% 2"],["evenSum"],["oddSum"],["cout"]],
 model:`int i = 1, evenSum = 0, oddSum = 0;
 do {
     if (i % 2 == 0)
@@ -788,11 +788,15 @@ const TYPE_LABEL={guess:"🔮 خمّن الناتج",fill:"🧩 أكمل الف�
 function persist(){localStorage.setItem(KEY,JSON.stringify(save));}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function hl(code){
-  return esc(code)
-    .replace(/\b(int|double|float|char|bool|string|void|if|else|while|do|for|switch|case|default|break|return|using|namespace|true|false)\b/g,'<span class="kw">$1</span>')
-    .replace(/(&quot;[^&]*?&quot;|"[^"]*")/g,'<span class="str">$1</span>')
-    .replace(/\b(\d+)\b/g,'<span class="num">$1</span>');
+  const re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])')|(#[a-z]+(?:\s*<[^>]*>)?)|\b(int|double|float|char|bool|string|void|if|else|while|do|for|switch|case|default|break|continue|return|using|namespace|true|false)\b|\b(\d+(?:\.\d+)?)\b/g;
+  return code.replace(re,(m,com,str,pre,kw,num)=>{
+    const cls=com?"com":str?"str":pre?"pre":kw?"kw":"num";
+    return `<span class="${cls}">${esc(m)}</span>`;
+  }).split(/(<span class="(?:com|str|pre|kw|num)">[\s\S]*?<\/span>)/g)
+    .map(part=>part.startsWith('<span class="')?part:esc(part)).join("");
 }
+/* تلوين أمثلة قسم المراجعة الثابتة بنفس الطريقة */
+document.querySelectorAll(".rcard pre.code").forEach(el=>{el.innerHTML=hl(el.textContent);});
 function maxScore(lv){return lv.qs.reduce((s,q)=>s+(q.type==="code"?150:100),0);}
 
 function renderHome(){
@@ -861,14 +865,6 @@ function renderQ(){
     <div class="actions"><button class="btn" id="checkBtn" onclick="checkCode()">✔️ راجع الكود</button>
     <button class="btn ghost" onclick="revealCode(false)">👀 شوف الحل النموذجي</button></div>
     <div id="codeArea"></div>`;
-  }else if(q.traceTable){
-    h+=`<p class="qtext">اختار الجدول اللي بيوصف تتبّع المتغيرات صح:</p><div class="options">`+
-      q.options.map((o,i)=> i===0?"":`<button class="opt" onclick="pick(${i})" id="opt${i}">الاختيار ${i}: آخر سطر ${esc(o[0])} , ${esc(o[1])} — sum بتتغير كل دورة</button>`).join("")+"</div>";
-    /* richer trace table rendered as reference */
-    h+=`<table class="trace"><tr>${q.options[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+
-       q.options.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")+"</table>"+
-       `<p class="qtext" style="font-size:13px">الجدول فوق بيعرض قيم i و sum بعد كل دورة — اختار رقم آخر سطر الصح من الاختيارات.</p>`;
-    h+=`<div class="actions"><button class="btn" id="checkBtn" onclick="answerMCQ(cur.selected)" disabled>✔️ تأكيد الإجابة</button></div>`;
   }else{
     const ltr=q.options.some(o=>/[A-Za-z]/.test(o)&&!/[\u0600-\u06FF]/.test(o));
     h+=`<div class="options">`+q.options.map((o,i)=>
@@ -910,7 +906,7 @@ function answerMCQ(sel,timeout){
   if(cur.answered)return;cur.answered=true;stopTimer();
   const q=LEVELS[cur.level].qs[cur.idx],ok=sel===q.answer;
   document.querySelectorAll(".opt").forEach((el,i)=>{
-    const idx=q.traceTable?i+1:i;
+    const idx=i;
     el.disabled=true;
     if(idx===q.answer)el.classList.add("correct");
     else if(idx===sel)el.classList.add("wrong");
@@ -920,12 +916,40 @@ function answerMCQ(sel,timeout){
   showFeedback(ok,timeout?"⏰ خلص الوقت!":ok?"✅ إجابة صح! +100":"❌ مش دي… ركّز في الشرح",q.exp);
 }
 function normalize(s){return s.toLowerCase().replace(/\s+/g,"");}
+function stripCommentsAndStrings(src){
+  let out="",i=0;
+  while(i<src.length){
+    const c=src[i],n=src[i+1]||"";
+    if(c==="/"&&n==="/"){while(i<src.length&&src[i]!=="\n")i++;}
+    else if(c==="/"&&n==="*"){i+=2;while(i<src.length&&!(src[i]==="*"&&src[i+1]==="/"))i++;i+=2;out+=" ";}
+    else if(c==='"'||c==="'"){
+      const q=c;let j=i+1,content="";
+      while(j<src.length&&src[j]!==q){if(src[j]==="\\"){content+=src[j]+(src[j+1]||"");j+=2;}else{content+=src[j];j++;}}
+      /* نحتفظ بس بالرموز القصيرة اللي الأسئلة بتحتاجها فعلًا زي "*" و"\\n"، ونرمي أي كلمات جوه نص */
+      out+=/^[\s*\\nt]+$/.test(content)&&content.length<=4?content:" ";
+      i=j+1;
+    }
+    else{out+=c;i++;}
+  }
+  return out;
+}
+function countCheck(raw,norm,alt){
+  const a=alt.toLowerCase().trim();
+  if(/^[a-z]+$/.test(a)){const m=raw.match(new RegExp("\\b"+a+"\\b","g"));return m?m.length:0;}
+  const na=normalize(a);if(!na)return 0;
+  return norm.split(na).length-1;
+}
 function checkCode(){
   if(cur.answered)return;
   const q=LEVELS[cur.level].qs[cur.idx];
-  const code=normalize($("codeIn").value);
-  if(code.length<10){alert("اكتب الكود الأول يا بطل ⌨️");return;}
-  const missing=q.checks.filter(group=>!group.some(alt=>code.includes(normalize(alt))));
+  const raw=stripCommentsAndStrings($("codeIn").value).toLowerCase();
+  const code=normalize(raw);
+  if(code.length<10){alert("اكتب كود حقيقي الأول يا بطل ⌨️ التعليقات لوحدها مش بتتحسب.");return;}
+  const seen={};
+  const missing=q.checks.filter(group=>{
+    const key=JSON.stringify(group);seen[key]=(seen[key]||0)+1;
+    return !group.some(alt=>countCheck(raw,code,alt)>=seen[key]);
+  });
   cur.codeChecked=true;
   if(missing.length===0){
     cur.answered=true;stopTimer();award(150,true);
@@ -1003,7 +1027,7 @@ document.addEventListener("keydown",e=>{
   if(/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
   if(e.key==="Enter"&&document.activeElement.tagName==="BUTTON")return;
   const q=LEVELS[cur.level].qs[cur.idx];
-  if(e.key>="1"&&e.key<="4"&&q.type!=="code"&&!cur.answered)pick(q.traceTable?Number(e.key):Number(e.key)-1);
+  if(e.key>="1"&&e.key<="4"&&q.type!=="code"&&!cur.answered)pick(Number(e.key)-1);
   else if(e.key==="Enter"){
     if(cur.answered)nextQ();
     else if(q.type!=="code"&&cur.selected>=0)answerMCQ(cur.selected);

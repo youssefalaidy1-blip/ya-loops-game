@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070708">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YA Loops">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
 <title>YA Structured Programming | لعبة تدريب C++ والـ Loops — Youssef Alaidy</title>
 <meta name="description" content="لعبة تدريب Structured Programming بـ C++ بالعربي: أساسيات وشروط وLoops وأنماط ومراجعة امتحان — Youssef Alaidy">
 <style>
@@ -110,6 +119,14 @@ details.rcard[open] summary::after{content:" ▴"}
 .exam-banner{background:linear-gradient(135deg,rgba(225,6,0,.18),rgba(245,197,24,.08));border:1px solid rgba(225,6,0,.5);border-radius:var(--radius);padding:18px;line-height:2;color:var(--silver);margin-bottom:14px}
 .exam-banner b{color:#fff}
 @media(max-width:560px){.wrap{padding:12px 12px 44px}.qcard{padding:16px}.stat{min-width:96px;padding:8px 10px}.brand small{display:none}.actions .btn{flex:1}}
+
+/* PWA install */
+.install-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:18px}
+.install-modal.open{display:flex}
+.install-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);max-width:420px;width:100%;padding:22px;text-align:right;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.install-card h3{margin:0 0 10px;font-size:20px}
+.install-card ol{margin:0 0 16px;padding-inline-start:22px;line-height:2;color:var(--silver)}
+.install-card .btn{width:100%}
 </style>
 </head>
 <body>
@@ -135,6 +152,7 @@ details.rcard[open] summary::after{content:" ▴"}
       </div>
       <div class="controls">
         <label class="switch"><input type="checkbox" id="timerToggle"> ⏱️ مؤقّت ٦٠ ثانية لكل سؤال (اختياري)</label>
+        <button class="btn" id="installBtn" type="button">📲 ثبّت التطبيق</button>
         <a class="btn" href="#reviewSection" style="text-decoration:none">📚 معلومات ومراجعة</a>
         <button class="btn ghost" onclick="resetProgress()">↺ تصفير التقدم</button>
       </div>
@@ -1034,6 +1052,48 @@ document.addEventListener("keydown",e=>{
   }
 });
 renderHome();
+</script>
+
+<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="install-card">
+    <h3 id="installTitle">📲 تثبيت اللعبة على موبايلك</h3>
+    <ol id="installSteps"></ol>
+    <button class="btn" type="button" onclick="closeInstallModal()">تمام، فهمت ✅</button>
+  </div>
+</div>
+
+<script>
+// PWA: service worker + install button (Android prompt / iPhone instructions)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+(function () {
+  const btn = document.getElementById('installBtn');
+  const modal = document.getElementById('installModal');
+  const steps = document.getElementById('installSteps');
+  if (!btn) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) { btn.textContent = '✅ التطبيق مثبّت'; btn.disabled = true; return; }
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; btn.textContent = '✅ التطبيق مثبّت'; btn.disabled = true; });
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.closeInstallModal = () => modal.classList.remove('open');
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  btn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice.catch(() => null);
+      if (choice && choice.outcome === 'accepted') deferredPrompt = null;
+      return;
+    }
+    steps.innerHTML = isIOS
+      ? '<li>افتح اللعبة في متصفح <b>Safari</b></li><li>دوس زرار المشاركة <b>⬆️</b> تحت</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>دوس <b>«إضافة»</b> وهتلاقي اللعبة على شاشتك 🎮</li>'
+      : '<li>افتح قائمة المتصفح <b>⋮</b> فوق</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>دوس <b>«تثبيت»</b> وهتلاقي اللعبة على شاشتك 🎮</li>';
+    modal.classList.add('open');
+  });
+})();
 </script>
 </body>
 </html>

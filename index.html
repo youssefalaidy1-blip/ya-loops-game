@@ -1341,8 +1341,10 @@ function renderQ(){
     <div id="codeArea"></div>`;
   }else{
     const ltr=q.options.some(o=>/[A-Za-z]/.test(o)&&(!/[\u0600-\u06FF]/.test(o)||o.includes("=")));
-    h+=`<div class="options">`+q.options.map((o,i)=>
-      `<button class="opt" ${ltr?'dir="ltr"':""} onclick="pick(${i})" id="opt${i}">${esc(o)}</button>`).join("")+"</div>";
+    cur.optionOrder=q.options.map((_,i)=>i);
+    for(let i=cur.optionOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cur.optionOrder[i],cur.optionOrder[j]]=[cur.optionOrder[j],cur.optionOrder[i]];}
+    h+=`<div class="options">`+cur.optionOrder.map((oi,i)=>
+      `<button class="opt" ${ltr?'dir="ltr"':""} onclick="pick(${i})" id="opt${i}">${esc(q.options[oi])}</button>`).join("")+"</div>";
     h+=`<div class="actions"><button class="btn" id="checkBtn" onclick="answerMCQ(cur.selected)" disabled>✔️ تأكيد الإجابة</button></div>`;
   }
   h+=`<div class="actions"><button class="btn ghost" id="hintBtn" onclick="showHint()">💡 تلميح</button></div><div id="hintBox"></div>`;
@@ -1379,12 +1381,14 @@ function award(points,ok){
 }
 function answerMCQ(sel,timeout){
   if(cur.answered)return;cur.answered=true;stopTimer();
-  const q=LEVELS[cur.level].qs[cur.idx],ok=sel===q.answer;
+  const q=LEVELS[cur.level].qs[cur.idx];
+  const order=cur.optionOrder||q.options.map((_,i)=>i);
+  const selOrig=sel>=0?order[sel]:-1, ok=selOrig===q.answer;
   document.querySelectorAll(".opt").forEach((el,i)=>{
-    const idx=i;
+    const idx=order[i];
     el.disabled=true;
     if(idx===q.answer)el.classList.add("correct");
-    else if(idx===sel)el.classList.add("wrong");
+    else if(idx===selOrig)el.classList.add("wrong");
   });
   const cb=$("checkBtn");if(cb)cb.disabled=true;
   award(100,ok);

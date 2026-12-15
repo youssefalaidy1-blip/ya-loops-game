@@ -385,7 +385,7 @@ sort(v.begin(), v.end()); // 1 2 3</pre>
           <li>☐ النتيجة بتتطبع بعد اللوب مش جوّاه؟</li>
           <li>☐ كل قوس فتحته قفلته، وكل سطر مخلّص بـ <code>;</code>؟</li>
         </ul>
-        <p>خلصت؟ العب <b>المستوى السابع: مراجعة الامتحان</b> فوق واختبر نفسك 🔥</p>
+        <p>خلصت؟ العب <b>المستوى التاسع: مراجعة الامتحان</b> فوق واختبر نفسك 🔥</p>
       </div>
     </div>
 
@@ -1337,7 +1337,7 @@ function renderQ(){
   if(q.type==="code"){
     h+=`<textarea class="codein" id="codeIn" placeholder="// اكتب الكود هنا..." spellcheck="false"></textarea>
     <div class="actions"><button class="btn" id="checkBtn" onclick="checkCode()">✔️ راجع الكود</button>
-    <button class="btn ghost" onclick="revealCode(false)">👀 شوف الحل النموذجي</button></div>
+    <button class="btn ghost" id="revealBtn" onclick="revealCode(false)" disabled>👀 شوف الحل النموذجي (اكتب 30 حرف الأول)</button></div>
     <div id="codeArea"></div>`;
   }else{
     const ltr=q.options.some(o=>/[A-Za-z]/.test(o)&&(!/[\u0600-\u06FF]/.test(o)||o.includes("=")));
@@ -1350,7 +1350,7 @@ function renderQ(){
   h+=`<div class="actions"><button class="btn ghost" id="hintBtn" onclick="showHint()">💡 تلميح</button></div><div id="hintBox"></div>`;
   h+=`<div class="feedback" id="fb"></div>
       <div class="actions hidden" id="nextRow"><button class="btn" onclick="nextQ()">${cur.idx+1<lv.qs.length?"السؤال اللي بعده ←":"شوف النتيجة 🏁"}</button></div>`;
-  $("qcard").innerHTML=h;startTimer();
+  $("qcard").innerHTML=h;const ci=$("codeIn");if(ci)ci.addEventListener("input",()=>{const b=$("revealBtn");if(b)b.disabled=ci.value.trim().length<30;});startTimer();
 }
 function showHint(){
   const q=LEVELS[cur.level].qs[cur.idx];
@@ -1679,7 +1679,7 @@ function checkCode(){
   if(result.missing.length===0&&result.problems.length===0){
     cur.answered=true;stopTimer();award(150,true);
     $("codeArea").innerHTML=modelHtml(q);
-    showFeedback(true,"✅ كودك عدّى فحوص البنية والمنطق الأساسية! +150",q.exp);
+    showFeedback(true,"✅ البنية سليمة — راجع الناتج بنفسك +150",q.exp);
   }else{
     const details=[
       result.missing.length?"ناقصك "+result.missing.length+" عنصر أساسي من المطلوب.":"",
@@ -1693,6 +1693,7 @@ function checkCode(){
 function modelHtml(q){return `<p class="qtext" style="margin-top:14px"><b>📘 الحل النموذجي:</b></p><pre class="code">${hl(q.model)}</pre>`;}
 function revealCode(afterTry,timeout){
   if(cur.answered&&!timeout)return;
+  const ci=$("codeIn");if(!timeout&&(!ci||ci.value.trim().length<30)){alert("اكتب محاولة حقيقية الأول (30 حرف على الأقل) قبل ما تشوف الحل.");return;}
   const q=LEVELS[cur.level].qs[cur.idx];
   stopTimer();
   $("codeArea").innerHTML=modelHtml(q)+`

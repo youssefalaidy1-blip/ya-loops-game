@@ -12,12 +12,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 
-<title>YA Structured Programming | لعبة تدريب C++ والـ Loops — Youssef Alaidy</title>
-<meta name="description" content="لعبة تدريب Structured Programming بـ C++ بالعربي: أساسيات وشروط وLoops وأنماط ومراجعة امتحان — Youssef Alaidy">
+<title>YA C++ | تعلم C++ من الصفر بطريقة سهلة — Youssef Alaidy</title>
+<meta name="description" content="تعلم C++ من الصفر بالعربي وبطريقة سهلة: شرح هادي من الأول، وبعده أسئلة وتدريب على كل المواضيع — Youssef Alaidy">
 <style>
 :root{--bg:#070708;--card:#141416;--card2:#1c1c1f;--red:#e10600;--red2:#ff2a1f;--silver:#c9ccd1;--muted:#9a9da3;--line:#2b2b30;--green:#22c55e;--gold:#f5c518;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(225,6,0,.28),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(201,204,209,.10),transparent 55%),var(--bg);color:#f4f4f5;min-height:100vh}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(225,6,0,.13),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(201,204,209,.10),transparent 55%),var(--bg);color:#f4f4f5;min-height:100vh}
 a{color:inherit}button{font:inherit;cursor:pointer}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;margin:0 -16px 10px;flex-wrap:wrap;background:rgba(7,7,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -28,8 +28,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .brand b{font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-weight:600}
 .badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#26262a,#101012);border:1px solid var(--line);border-inline-start:4px solid var(--red);padding:8px 13px;border-radius:999px;font-weight:800;font-size:13px;color:var(--silver);text-decoration:none}
 .badge:hover{border-color:var(--red);color:#fff}.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2)}
-.hero{text-align:center;padding:26px 18px 8px}
-.hero img.logo{width:118px;height:118px;border-radius:28px;object-fit:cover;border:3px solid var(--red);box-shadow:0 18px 50px rgba(225,6,0,.25)}
+.hero{text-align:center;padding:20px 18px 4px}
+.hero img.logo{width:92px;height:92px;border-radius:28px;object-fit:cover;border:3px solid var(--red);box-shadow:0 18px 50px rgba(225,6,0,.25)}
 h1{margin:16px 0 6px;font-size:clamp(30px,6vw,52px);line-height:1.15}
 h1 .red{color:var(--red2)}h1 .silver{color:var(--silver)}
 .sub{color:var(--muted);font-size:clamp(15px,2.6vw,18px);line-height:1.9;max-width:720px;margin:0 auto}
@@ -39,7 +39,7 @@ h1 .red{color:var(--red2)}h1 .silver{color:var(--silver)}
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
 .switch{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
 .switch input{accent-color:var(--red);width:18px;height:18px}
-.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;background:linear-gradient(135deg,var(--red2),#a80400);color:#fff;box-shadow:0 10px 26px rgba(225,6,0,.28);transition:.15s}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;background:linear-gradient(135deg,var(--red2),#a80400);color:#fff;box-shadow:0 10px 26px rgba(225,6,0,.13);transition:.15s}
 .btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn.ghost{background:var(--card2);color:var(--silver);border:1px solid var(--line);box-shadow:none}
 .btn.green{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:none}
@@ -136,7 +136,7 @@ details.rcard[open] summary::after{content:" ▴"}
   <header class="topbar">
     <a class="brand" href="#" onclick="goHome(event)">
       <img src="data:image/jpeg;base64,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" alt="YA logo">
-      <span><b>YA <span style="color:var(--red2)">Loops</span> Game</b><small>برمجة ببساطة 💻</small></span>
+      <span><b>YA <span style="color:var(--red2)">C++</span></b><small>برمجة ببساطة 💻</small></span>
     </a>
     <div class="top-actions">
       <button class="btn" id="installBtn" type="button">📲 ثبّت التطبيق</button>
@@ -148,29 +148,24 @@ details.rcard[open] summary::after{content:" ▴"}
   <main id="home">
     <section class="hero">
       <img class="logo" src="data:image/jpeg;base64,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" alt="شعار YA">
-      <h1>لعبة تدريب <span class="red">C++</span><br><span class="silver">من الصفر لحد الـ Loops</span></h1>
-      <p class="sub">٧ مستويات، ٦٤ سؤال Structured Programming: خمّن الناتج، أكمل الكود، تتبّع اللوب خطوة بخطوة، اكتب كود بنفسك، وفي الآخر مراجعة امتحان شاملة، وتحت هتلاقي قسم معلومات ومراجعة فيه ملخص الدروس والفخاخ. كل إجابة معاها شرح بسيط… الفكرة بسيطة!</p>
+      <h1>تعلم <span class="red">C++</span> من الأول خالص<br><span class="silver">شرح سهل… وبعده أسئلة</span></h1>
+      <p class="sub">ابدأ من فوق: الشرح من الصفر خطوة خطوة وبطريقة هادية وسهلة، وبعد ما تفهم انزل تحت وحل الأسئلة بنفسك. ١٨ مستوى بيغطوا C++ كلها: أساسيات وشروط ولوبس ودوال ومصفوفات ونصوص ومؤشرات وكلاسات وSTL. الفكرة بسيطة!</p>
       <div class="stats">
         <div class="stat"><b id="totalScore">0</b><span>🏆 مجموع نقاطك</span></div>
-        <div class="stat"><b id="doneLevels">0 / 7</b><span>🎯 مستويات خلصتها</span></div>
-        <div class="stat"><b id="totalQuestions">64</b><span>❓ سؤال تدريبي</span></div>
+        <div class="stat"><b id="doneLevels">0 / 18</b><span>🎯 مستويات خلصتها</span></div>
+        <div class="stat"><b id="totalQuestions">144</b><span>❓ سؤال تدريبي</span></div>
       </div>
       <div class="controls">
         <label class="switch"><input type="checkbox" id="timerToggle"> ⏱️ مؤقّت ٦٠ ثانية لكل سؤال (اختياري)</label>
-        <a class="btn" href="#reviewSection" style="text-decoration:none">📚 معلومات ومراجعة</a>
+        <a class="btn" href="#reviewSection" style="text-decoration:none">📚 ابدأ الشرح من الأول</a>
         <button class="btn ghost" onclick="resetProgress()">↺ تصفير التقدم</button>
       </div>
     </section>
 
-    <h2 class="section-title">🗺️ خريطة المستويات</h2>
-    <p class="section-sub">خلّص كل مستوى بنسبة ٥٠٪ على الأقل عشان تفتح اللي بعده. تقدمك بيتحفظ تلقائيًا على جهازك.</p>
-    <div class="levels" id="levels"></div>
+    <h2 class="section-title" id="reviewSection">📚 الشرح من الأول خالص — اقرا هنا الأول</h2>
+    <p class="section-sub">C++ كلها من الصفر في مكان واحد وبترتيبها: اقرا الدرس بهدوء، وبعدين انزل تحت وحل أسئلة مستواه. الفكرة بسيطة!</p>
 
-
-    <h2 class="section-title" id="reviewSection">📚 معلومات ومراجعة — قبل ما تلعب وبعد ما تخلص</h2>
-    <p class="section-sub">ملخص المادة كلها لحد الـ Loops في مكان واحد: اقرا الدرس، جرّب المستوى، وارجع هنا قبل الامتحان. الفكرة بسيطة!</p>
-
-    <div class="exam-banner">⏰ <b>خطة مراجعة سريعة قبل الامتحان:</b> ١) اقرا «الفخاخ» تحت (٥ دقايق) ← ٢) العب المستوى السابع «مراجعة الامتحان» ← ٣) راجع قائمة «📌 راجع دول» اللي هتطلع لك في النتيجة ← ٤) اقرا «قبل ما تسلّم» في آخر الصفحة. كده غطيت المادة كلها.</div>
+    <div class="exam-banner">🗺️ <b>امشِ بالترتيب:</b> ١) اقرا درس من الشرح تحت ← ٢) انزل لمستوى الأسئلة بتاعه وحل ← ٣) لو غلطت ارجع للدرس تاني. كده هتتعلم C++ كلها من غير ما تتوه.</div>
 
     <div class="review-grid">
       <details class="rcard" open>
@@ -265,6 +260,93 @@ cout &lt;&lt; sum; // 55</pre>
 // ***</pre>
       </details>
 
+
+      <details class="rcard">
+        <summary>🧩 ٧) الدوال Functions — قسّم الشغل</summary>
+        <ul>
+          <li>الدالة حتة كود ليها اسم، بتكتبها مرة وتندهها كتير. الشكل: <code>نوع_الرجوع الاسم(المدخلات) { ... }</code></li>
+          <li><code>void</code> يعني الدالة مش بترجع قيمة، و<code>return</code> بترجع قيمة وبتوقف الدالة.</li>
+          <li>المدخلات (parameters) نسخة من القيمة، فتغييرها جوّه مش بيأثر برّه — إلا لو عدّيتها بالمرجع <code>&amp;</code>.</li>
+          <li>لازم تعرّف الدالة قبل <code>main</code> أو تكتب إعلانها فوق.</li>
+        </ul>
+        <pre class="code">int square(int x) { return x * x; }
+int main() { cout &lt;&lt; square(5); } // 25</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>📦 ٨) المصفوفات Arrays — قيم كتير في مكان واحد</summary>
+        <ul>
+          <li><code>int a[5];</code> خمس خانات، والترقيم بيبدأ من <b>صفر</b>: أول خانة <code>a[0]</code> وآخرها <code>a[4]</code>.</li>
+          <li>امشِ عليها بـ for: <code>for (int i = 0; i &lt; 5; i++)</code> — و<span class="trap">الخروج برّه الحدود خطأ خطير</span>.</li>
+          <li>مصفوفة ثنائية <code>int m[2][3]</code> = صفين و٣ أعمدة، ولوبين متداخلين للمرور عليها.</li>
+        </ul>
+        <pre class="code">int a[3] = {10, 20, 30};
+cout &lt;&lt; a[1]; // 20</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🔤 ٩) النصوص Strings</summary>
+        <ul>
+          <li><code>string s = "Ali";</code> وطولها <code>s.length()</code>، وأول حرف <code>s[0]</code>.</li>
+          <li>الجمع بـ <code>+</code> بيلزق النصوص: <code>"Hi " + s</code>.</li>
+          <li><code>cin &gt;&gt; s</code> بياخد كلمة واحدة، و<code>getline(cin, s)</code> بياخد السطر كله بالمسافات.</li>
+          <li>المقارنة بـ <code>==</code> عادي، و<code>s.find("x")</code> بيدور على حتة جوّه النص.</li>
+        </ul>
+        <pre class="code">string s = "hello";
+cout &lt;&lt; s.length(); // 5</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>👉 ١٠) المؤشرات والمراجع Pointers &amp; References</summary>
+        <ul>
+          <li>كل متغير ليه عنوان في الذاكرة: <code>&amp;x</code> هو العنوان، والمؤشر بيخزن العنوان: <code>int* p = &amp;x;</code></li>
+          <li><code>*p</code> يعني القيمة اللي المؤشر شاور عليها — تغييرها بيغيّر x نفسها.</li>
+          <li>المرجع <code>int&amp; r = x;</code> اسم تاني لنفس المتغير، وأسهل في تمرير الدوال لما عايز تعدّل الأصل.</li>
+        </ul>
+        <pre class="code">int x = 5;
+int* p = &amp;x;
+*p = 9;
+cout &lt;&lt; x; // 9</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🏗️ ١١) Struct وClass — بداية الـ OOP</summary>
+        <ul>
+          <li><code>struct</code> بيجمع بيانات مرتبطة: اسم وسن ودرجة في نوع واحد من صنعك.</li>
+          <li><code>class</code> زيها بس فيها دوال كمان، و<code>private</code> بيخبي البيانات و<code>public</code> بيفتحها.</li>
+          <li>الكونستركتور دالة بنفس اسم الكلاس بتشتغل أول ما تعمل كائن، وبتجهز قيمه.</li>
+          <li>الوراثة: كلاس يرث من كلاس تاني ويزود عليه، زي <code>class Dog : public Animal</code>.</li>
+        </ul>
+        <pre class="code">struct Student { string name; int age; };
+Student s{"Ali", 20};
+cout &lt;&lt; s.name;</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🌀 ١٢) Recursion والبحث والترتيب</summary>
+        <ul>
+          <li>الدالة اللي بتنده نفسها اسمها recursion، ولازم ليها <b>حالة وقوف</b> وإلا هتفضل تنده نفسها للأبد.</li>
+          <li>البحث الخطي: امشِ عنصر عنصر. البحث الثنائي: في مصفوفة مترتبة، اقسم النص كل مرة.</li>
+          <li>الترتيب البسيط Bubble Sort: قارن كل جارين وبدّل لو الترتيب غلط، وكرر.</li>
+        </ul>
+        <pre class="code">int fact(int n) {
+    if (n &lt;= 1) return 1;   // حالة الوقوف
+    return n * fact(n - 1);
+}</pre>
+      </details>
+
+      <details class="rcard">
+        <summary>🧰 ١٣) STL — أدوات جاهزة توفر وقتك</summary>
+        <ul>
+          <li><code>vector</code> مصفوفة بتكبر وتصغر: <code>push_back</code> تزود، و<code>size()</code> تقول العدد.</li>
+          <li><code>map</code> بيربط مفتاح بقيمة، زي اسم الطالب ودرجته: <code>m["Ali"] = 90;</code></li>
+          <li><code>sort(v.begin(), v.end())</code> بيرتب على طول — محتاج <code>#include &lt;algorithm&gt;</code>.</li>
+          <li>لوب مختصرة: <code>for (int x : v)</code> بيمشي على كل عنصر من غير عدّاد.</li>
+        </ul>
+        <pre class="code">vector&lt;int&gt; v = {3, 1, 2};
+sort(v.begin(), v.end()); // 1 2 3</pre>
+      </details>
+
       <div class="rcard">
         <h3>🪤 فخاخ بتتكرر في الامتحان</h3>
         <ul>
@@ -315,9 +397,15 @@ cout &lt;&lt; sum; // 55</pre>
       <div><b>⌨️ اكتب كود</b>اكتب الحل بنفسك، واللعبة هتراجع البنية والكلمات الأساسية وتوريك الحل النموذجي.</div>
       <div><b>❤️ القلوب</b>عندك ٣ قلوب في كل محاولة، وكل ٣ إجابات صح ورا بعض تكسب قلب زيادة.</div>
       <div><b>⭐ النجوم</b>٥٠٪ نجمة، ٧٥٪ نجمتين، ٩٠٪ تلات نجوم.</div>
-      <div><b>📝 مراجعة الامتحان</b>المستوى السابع أسئلة مخلوطة من المادة كلها لحد الـ Loops والأنماط.</div>
+      <div><b>📝 مراجعة الامتحان</b>كل ٣ دروس فيه مراجعة مجمعة، وكل مستوى فيه كتابة كود.</div>
       <div><b>⌨️ اختصارات</b>اختار برقم ١-٤ من الكيبورد، وEnter للتأكيد أو السؤال اللي بعده.</div>
     </div>
+
+    <h2 class="section-title">✍️ الأسئلة والتدريب — بعد ما تقرا الشرح</h2>
+    <p class="section-sub">١٨ مستوى و١٤٤ سؤال بيغطوا C++ كلها. خلّص كل مستوى بنسبة ٥٠٪ على الأقل عشان تفتح اللي بعده، وتقدمك بيتحفظ على جهازك.</p>
+    <div class="levels" id="levels"></div>
+
+
   </main>
 
   <!-- GAME -->
@@ -347,7 +435,7 @@ cout &lt;&lt; sum; // 55</pre>
 
 <script>
 "use strict";
-/* ============ DATA: 7 levels, 64 questions (48 + 16 exam review) ============ */
+/* ============ DATA: full C++ course, lessons + review every 3 lessons ============ */
 /* type: guess | fill | trace | code ; code questions use checks:[[alt,...],...] */
 const LEVELS=[
 {icon:"🚀",name:"المستوى ١: الأساسيات",desc:"cout و cin، المتغيرات وأنواعها، والعمليات الحسابية.",qs:[
@@ -796,14 +884,378 @@ for (int i = 1; i <= n; i++) {
 }
 cout << sum << " " << count;`,
 exp:"كل رقم يا إما زوجي فيتضاف للمجموع، يا فردي فيزوّد العدّاد. ده سؤال امتحان كلاسيكي بيجمع for مع if. بالتوفيق يا بطل! 📝"}
+]},
+{icon:"🧩",name:"الدوال Functions",desc:"قسّم الشغل: تعريف الدالة، المدخلات، وreturn.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int square(int x) { return x * x; }
+int main() { cout << square(5); }`,options:["5","10","25","خطأ"],answer:2,exp:"square(5) بتحسب 5*5 وترجع 25."},
+{type:"fill",title:"أكمل: دالة مش بترجع قيمة",code:`____ greet() { cout << "Hi"; }`,options:["int","void","return","char"],answer:1,exp:"void يعني الدالة بتشتغل ومش بترجع قيمة."},
+{type:"guess",title:"هيتطبع إيه؟ (تمرير بالقيمة)",code:`void inc(int x) { x++; }
+int main() { int a = 5; inc(a); cout << a; }`,options:["6","5","0","خطأ"],answer:1,exp:"الدالة خدت نسخة من a، فالأصل فضل 5. عشان تعدّل الأصل عدّي بالمرجع &."},
+{type:"fill",title:"أكمل: تعديل الأصل بالمرجع",code:`void inc(int____ x) { x++; }`,options:["*","&","#","+"],answer:1,exp:"int& x يعني x اسم تاني للمتغير الأصلي."},
+{type:"trace",title:"تتبع: ناتج add(2,3) + add(1,1)؟",code:`int add(int a, int b) { return a + b; }`,options:["5","7","6","8"],answer:1,exp:"الأولى 5 والتانية 2، المجموع 7."},
+{type:"guess",title:"إيه اللي يحصل عند return؟",code:`int f() { return 3; cout << "Hi"; }`,options:["يطبع Hi ويرجع 3","يرجع 3 وميطبعش","خطأ ترجمة","يرجع 0"],answer:1,exp:"return بتوقف الدالة فورًا، اللي بعدها مش بيتنفذ."},
+{type:"code",title:"اكتب دالة max2 ترجع الأكبر من رقمين",text:"عرّف int max2(int a, int b) ترجع الأكبر، وناديها في main واطبع النتيجة.",checks:[["max2"],["return"],["if","?"],["cout"]],model:`int max2(int a, int b) {
+    if (a > b) return a;
+    return b;
+}
+int main() {
+    cout << max2(7, 4);
+    return 0;
+}`,exp:"الدالة بتقارن وترجع الأكبر، وmain بتطبع اللي رجع."},
+{type:"code",title:"اكتب دالة isEven تقول الرقم زوجي ولا لأ",text:"عرّف bool isEven(int n) ترجع true لو زوجي، وجرّبها على رقم واطبع النتيجة.",checks:[["iseven"],["bool"],["%2","% 2"],["return"],["cout"]],model:`bool isEven(int n) {
+    return n % 2 == 0;
+}
+int main() {
+    cout << isEven(10);
+    return 0;
+}`,exp:"باقي القسمة على 2 لو صفر يبقى زوجي، والتعبير نفسه بيرجع true أو false."}
+]},
+{icon:"📦",name:"المصفوفات Arrays",desc:"قيم كتير في مكان واحد، والترقيم من صفر.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int a[3] = {10, 20, 30};
+cout << a[1];`,options:["10","20","30","1"],answer:1,exp:"الترقيم من صفر: a[0]=10 و a[1]=20."},
+{type:"fill",title:"أكمل: آخر خانة في مصفوفة 5 عناصر",code:`int a[5];
+cout << a[____];`,options:["5","4","0","6"],answer:1,exp:"5 عناصر ترقيمهم من 0 لـ 4."},
+{type:"trace",title:"تتبع: مجموع العناصر؟",code:`int a[3] = {1, 2, 3};
+int sum = 0;
+for (int i = 0; i < 3; i++) sum += a[i];
+cout << sum;`,options:["3","5","6","0"],answer:2,exp:"1+2+3 = 6."},
+{type:"guess",title:"هيتطبع إيه؟",code:`int a[2][3] = {{1,2,3},{4,5,6}};
+cout << a[1][2];`,options:["3","5","6","4"],answer:2,exp:"الصف التاني (1) والعمود التالت (2) = 6."},
+{type:"fill",title:"أكمل: امشِ على كل عناصر مصفوفة 10",code:`for (int i = 0; i ____ 10; i++)`,options:["<=", "<", ">", "=="],answer:1,exp:"i < 10 يعني من 0 لـ 9، عشر خانات بالظبط."},
+{type:"guess",title:"إيه الخطر هنا؟",code:`int a[3] = {1,2,3};
+cout << a[3];`,options:["يطبع 3","خروج برّه حدود المصفوفة","يطبع 0 دايمًا","خطأ ترجمة أكيد"],answer:1,exp:"a[3] برّه المصفوفة، سلوك غير مضمون وممكن يبوّظ البرنامج."},
+{type:"code",title:"اكتب كود: مجموع 5 أرقام في مصفوفة",text:"عرّف int a[5] بقيم، واجمع عناصرها بـ for في sum واطبعه.",checks:[["a[5]"],["for"],["sum"],["cout"]],model:`int main() {
+    int a[5] = {1, 2, 3, 4, 5};
+    int sum = 0;
+    for (int i = 0; i < 5; i++)
+        sum += a[i];
+    cout << sum;
+    return 0;
+}`,exp:"اللوب بيمشي على الخانات من 0 لـ 4 ويجمع."},
+{type:"code",title:"اكتب كود: أكبر عنصر في مصفوفة",text:"عرّف مصفوفة، وابدأ max بأول عنصر، وقارن الباقي واطبع الأكبر.",checks:[["for"],["max"],["if"],["cout"]],model:`int main() {
+    int a[5] = {3, 9, 2, 7, 5};
+    int max = a[0];
+    for (int i = 1; i < 5; i++)
+        if (a[i] > max) max = a[i];
+    cout << max;
+    return 0;
+}`,exp:"بنبدأ بأول عنصر كأكبر مؤقت، وكل عنصر أكبر بياخد مكانه."}
+]},
+{icon:"🔤",name:"النصوص Strings",desc:"طول النص، الحروف، والجمع، وقراءة سطر كامل.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`string s = "hello";
+cout << s.length();`,options:["4","5","6","hello"],answer:1,exp:"hello خمس حروف."},
+{type:"guess",title:"هيتطبع إيه؟",code:`string s = "Ali";
+cout << s[0];`,options:["A","l","i","Ali"],answer:0,exp:"أول حرف ترقيمه صفر."},
+{type:"fill",title:"أكمل: قراءة الاسم بالكامل بالمسافات",code:`string name;
+____(cin, name);`,options:["cin","getline","cout","length"],answer:1,exp:"getline بتاخد السطر كله، cin >> بتقف عند أول مسافة."},
+{type:"guess",title:"هيتطبع إيه؟",code:`string a = "Hi ";
+string b = "Ali";
+cout << a + b;`,options:["HiAli","Hi Ali","خطأ","Ali Hi"],answer:1,exp:"جمع النصوص بيلزقهم ورا بعض، والمسافة موجودة في الأول."},
+{type:"trace",title:"تتبع: كام مرة الحرف a؟",code:`string s = "banana";
+int count = 0;
+for (int i = 0; i < s.length(); i++)
+    if (s[i] == 'a') count++;
+cout << count;`,options:["2","3","6","1"],answer:1,exp:"banana فيها a ثلاث مرات."},
+{type:"fill",title:"أكمل: مقارنة نصين",code:`if (s1 ____ s2) cout << "same";`,options:["=","==","+","&"],answer:1,exp:"المقارنة بـ ==، و= دي إسناد."},
+{type:"code",title:"اكتب كود: اعكس نص",text:"اقرأ string s، واطبع حروفها بالعكس بلوب من الآخر للأول.",checks:[["string"],["cin"],["for"],["cout"]],loopPrint:true,model:`int main() {
+    string s;
+    cin >> s;
+    for (int i = s.length() - 1; i >= 0; i--)
+        cout << s[i];
+    return 0;
+}`,exp:"بنبدأ من آخر حرف (الطول ناقص واحد) وننقص لحد صفر."},
+{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for"],["count"],["cout"]],model:`int main() {
+    string s;
+    getline(cin, s);
+    int count = 0;
+    for (int i = 0; i < s.length(); i++)
+        if (s[i] != ' ') count++;
+    cout << count;
+    return 0;
+}`,exp:"بنمشي على كل حرف، واللي مش مسافة يزوّد العدّاد."}
+]},
+{icon:"👉",name:"المؤشرات والمراجع",desc:"العنوان في الذاكرة، و* و&، وتعديل الأصل.",qs:[
+{type:"fill",title:"أكمل: مؤشر على int",code:`int x = 5;
+int____ p = &x;`,options:["&","*","#","%"],answer:1,exp:"int* p يعني p مؤشر بيخزن عنوان int."},
+{type:"guess",title:"هيتطبع إيه؟",code:`int x = 5;
+int* p = &x;
+*p = 9;
+cout << x;`,options:["5","9","عنوان x","خطأ"],answer:1,exp:"*p هي x نفسها، فتغييرها غيّر x لـ 9."},
+{type:"guess",title:"&x معناها إيه؟",code:`int x = 5;
+cout << &x;`,options:["قيمة x","عنوان x في الذاكرة","5","خطأ"],answer:1,exp:"& قبل المتغير بتجيب عنوانه."},
+{type:"trace",title:"تتبع: قيمة a بعد النداء؟",code:`void inc(int& x) { x++; }
+int main() { int a = 5; inc(a); cout << a; }`,options:["5","6","0","خطأ"],answer:1,exp:"المرجع بيعدّل الأصل، فبقت 6."},
+{type:"fill",title:"أكمل: مرجع لمتغير",code:`int x = 5;
+int____ r = x;`,options:["*","&","=","+"],answer:1,exp:"int& r اسم تاني لنفس المتغير x."},
+{type:"guess",title:"هيتطبع إيه؟",code:`int a[3] = {10, 20, 30};
+int* p = a;
+cout << *(p + 1);`,options:["10","20","30","11"],answer:1,exp:"p+1 بيشاور على العنصر التاني، وقيمته 20."},
+{type:"code",title:"اكتب دالة swap تبدّل رقمين بالمرجع",text:"عرّف void swap2(int& a, int& b) تبدّل قيمهم بمتغير مؤقت، وجرّبها واطبع.",checks:[["swap2"],["int&"],["temp"],["cout"]],model:`void swap2(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+int main() {
+    int x = 3, y = 7;
+    swap2(x, y);
+    cout << x << " " << y;
+    return 0;
+}`,exp:"المرجع بيخلي التبديل يحصل على الأصل، والمتغير المؤقت بيحفظ قيمة قبل ما تضيع."},
+{type:"code",title:"اكتب كود: غيّر قيمة بمؤشر",text:"عرّف int x و مؤشر p عليها، وغيّر قيمتها بـ *p واطبع x.",checks:[["int*"],["&x"],["*p ="],["cout"]],model:`int main() {
+    int x = 5;
+    int* p = &x;
+    *p = 12;
+    cout << x;
+    return 0;
+}`,exp:"المؤشر خزن عنوان x، و*p وصلت لقيمتها وغيّرتها."}
+]},
+{icon:"🏗️",name:"Struct وClass والـ OOP",desc:"أنواع من صنعك، كونستركتور، ووراثة.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`struct Student { string name; int age; };
+Student s{"Ali", 20};
+cout << s.age;`,options:["Ali","20","s","خطأ"],answer:1,exp:"بنوصل لعضو الـ struct بالنقطة: s.age."},
+{type:"fill",title:"أكمل: إخفاء بيانات الكلاس",code:`class Account {
+____:
+    double balance;
+public:
+    double get() { return balance; }
+};`,options:["public","private","void","static"],answer:1,exp:"private بيخبي البيانات، والوصول ليها بدوال public."},
+{type:"guess",title:"الكونستركتور بيشتغل إمتى؟",code:`class Car {
+public:
+    Car() { cout << "new"; }
+};
+int main() { Car c; }`,options:["عند النداء بس","أول ما الكائن يتعمل","آخر البرنامج","أبدًا"],answer:1,exp:"الكونستركتور بيشتغل تلقائيًا عند إنشاء الكائن."},
+{type:"fill",title:"أكمل: وراثة",code:`class Dog : ____ Animal { };`,options:["private","public","void","new"],answer:1,exp:"class Dog : public Animal يعني Dog بيرث من Animal."},
+{type:"trace",title:"تتبع: هيتطبع إيه؟",code:`class Counter {
+public:
+    int n = 0;
+    void inc() { n++; }
+};
+int main() { Counter c; c.inc(); c.inc(); cout << c.n; }`,options:["0","1","2","خطأ"],answer:2,exp:"inc اتنادت مرتين، فـ n بقت 2."},
+{type:"guess",title:"الفرق الأساسي struct وclass؟",code:`struct A { int x; };
+class B { int x; };`,options:["مفيش فرق خالص","struct أعضاؤها public افتراضيًا وclass private","class أسرع","struct مفيهاش دوال"],answer:1,exp:"الفرق الافتراضي: struct public وclass private."},
+{type:"code",title:"اكتب struct لطالب واطبع بياناته",text:"عرّف struct Student فيه name و grade، واعمل كائن واطبع اسمه ودرجته.",checks:[["struct"],["student"],["cout"]],model:`struct Student {
+    string name;
+    int grade;
+};
+int main() {
+    Student s{"Ali", 90};
+    cout << s.name << " " << s.grade;
+    return 0;
+}`,exp:"الـ struct جمع الاسم والدرجة في نوع واحد."},
+{type:"code",title:"اكتب class لمستطيل يحسب مساحته",text:"كلاس Rectangle فيه width و height ودالة area ترجع المساحة، وجرّبه واطبع.",checks:[["class"],["rectangle"],["area()"],["return"],["cout"]],model:`class Rectangle {
+public:
+    double width, height;
+    double area() { return width * height; }
+};
+int main() {
+    Rectangle r;
+    r.width = 4; r.height = 5;
+    cout << r.area();
+    return 0;
+}`,exp:"الكلاس جمع البيانات والدالة اللي بتشتغل عليها في مكان واحد."}
+]},
+{icon:"🌀",name:"Recursion والبحث والترتيب",desc:"دالة تنده نفسها، بحث، وBubble Sort.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int fact(int n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+}
+int main() { cout << fact(4); }`,options:["12","24","4","16"],answer:1,exp:"4! = 4*3*2*1 = 24."},
+{type:"fill",title:"أكمل: حالة الوقوف",code:`int sum(int n) {
+    if (n == ____) return 0;
+    return n + sum(n - 1);
+}`,options:["1","0","n","-1"],answer:1,exp:"لما n توصل صفر نقف ونرجع صفر."},
+{type:"guess",title:"من غير حالة وقوف يحصل إيه؟",code:`int f(int n) { return f(n - 1); }`,options:["يرجع صفر","نداءات لا نهائية والبرنامج يقع","خطأ ترجمة","يشتغل عادي"],answer:1,exp:"هيفضل ينده نفسه لحد ما الذاكرة تخلص."},
+{type:"trace",title:"تتبع: fib(4) بكام؟ (fib: 0,1,1,2,3,5)",code:`int fib(int n) {
+    if (n < 2) return n;
+    return fib(n-1) + fib(n-2);
+}`,options:["2","3","5","4"],answer:1,exp:"fib(4)=fib(3)+fib(2)=2+1=3."},
+{type:"fill",title:"أكمل: بحث خطي، لقينا العنصر",code:`for (int i = 0; i < n; i++)
+    if (a[i] == target) ____ i;`,options:["break","return","cout","continue"],answer:1,exp:"return i بترجع مكان العنصر وتوقف البحث."},
+{type:"guess",title:"البحث الثنائي بيشتغل على إيه؟",code:`// binary search`,options:["أي مصفوفة","مصفوفة مترتبة بس","نصوص بس","مصفوفة فاضية"],answer:1,exp:"لازم مترتبة عشان نعرف نروح يمين ولا شمال."},
+{type:"code",title:"اكتب دالة recursion لمجموع 1..n",text:"عرّف int sumTo(int n) بحالة وقوف، وجرّبها على 5 واطبع (المفروض 15).",checks:[["sumto"],["return"],["if"],["cout"]],model:`int sumTo(int n) {
+    if (n == 0) return 0;
+    return n + sumTo(n - 1);
+}
+int main() {
+    cout << sumTo(5);
+    return 0;
+}`,exp:"كل نداء بيضيف n لمجموع اللي قبله، وحالة الوقوف عند صفر."},
+{type:"code",title:"اكتب Bubble Sort بسيط",text:"رتّب مصفوفة صغيرة بلوبين ومقارنة الجيران والتبديل، واطبعها مترتبة.",checks:[["for"],["for"],["if"],["temp"],["cout"]],loopPrint:true,model:`int main() {
+    int a[5] = {5, 2, 4, 1, 3};
+    for (int i = 0; i < 5; i++)
+        for (int j = 0; j < 4 - i; j++)
+            if (a[j] > a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+    for (int i = 0; i < 5; i++)
+        cout << a[i] << " ";
+    return 0;
+}`,exp:"كل مرة أكبر عنصر بيطفو لآخر المصفوفة زي الفقاعة."}
+]},
+{icon:"🧰",name:"STL والمشروع الأخير",desc:"vector وmap وsort، وتجميع كل اللي اتعلمته.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`vector<int> v = {3, 1, 2};
+sort(v.begin(), v.end());
+cout << v[0];`,options:["3","1","2","0"],answer:1,exp:"بعد الترتيب أول عنصر هو الأصغر: 1."},
+{type:"fill",title:"أكمل: زوّد عنصر في vector",code:`vector<int> v;
+v.____(10);`,options:["push_back","add","insert_end","append"],answer:0,exp:"push_back بتزود عنصر في الآخر."},
+{type:"guess",title:"هيتطبع إيه؟",code:`map<string,int> m;
+m["Ali"] = 90;
+cout << m["Ali"];`,options:["Ali","90","0","خطأ"],answer:1,exp:"الـ map بيربط المفتاح Ali بالقيمة 90."},
+{type:"trace",title:"تتبع: حجم الـ vector؟",code:`vector<int> v;
+v.push_back(1); v.push_back(2); v.pop_back();
+cout << v.size();`,options:["2","1","0","3"],answer:1,exp:"زودنا اتنين وشيلنا واحد، فاضل واحد."},
+{type:"fill",title:"أكمل: لوب مختصرة على vector",code:`for (int x ____ v) cout << x;`,options:[":","in","=",";"],answer:0,exp:"for (int x : v) بيمشي على كل عنصر."},
+{type:"guess",title:"sort محتاجة أنهي مكتبة؟",code:`sort(v.begin(), v.end());`,options:["<string>","<algorithm>","<map>","<cmath>"],answer:1,exp:"sort موجودة في <algorithm>."},
+{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for"],["sum"],["cout"]],model:`int main() {
+    vector<int> grades = {80, 90, 70};
+    int sum = 0;
+    for (int g : grades)
+        sum += g;
+    cout << sum;
+    return 0;
+}`,exp:"اللوب المختصرة مشيت على كل درجة وجمعتها."},
+{type:"code",title:"المشروع الأخير: دفتر درجات بـ map",text:"استخدم map من اسم لدرجة، حط طالبين، واطبع درجة واحد منهم.",checks:[["map"],["cout"]],model:`int main() {
+    map<string, int> grades;
+    grades["Ali"] = 90;
+    grades["Mona"] = 95;
+    cout << grades["Ali"];
+    return 0;
+}`,exp:"كده جمعت النصوص والـ map في برنامج صغير شغال. برافو، خلصت C++ كلها! 🏆"}
 ]}
 
 ];
+const REVIEW_A={icon:"🔁",name:"مراجعة مجمعة: الأساسيات والشروط وwhile",desc:"أسئلة مخلوطة من أول ٣ دروس + كتابة كود.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int x = 10;
+if (x > 5) cout << "big";
+else cout << "small";`,options:["small","big","10","حاجة تانية"],answer:1,exp:"الشرط صح فبيطبع big."},
+{type:"trace",title:"تتبع: قيمة sum؟",code:`int i = 1, sum = 0;
+while (i <= 4) { sum += i; i++; }
+cout << sum;`,options:["4","10","6","0"],answer:1,exp:"1+2+3+4=10."},
+{type:"fill",title:"أكمل: زوجي ولا فردي",code:`if (n % 2 ____ 0) cout << "even";`,options:["=","==","!=","<"],answer:1,exp:"المقارنة بـ ==."},
+{type:"guess",title:"هيتطبع إيه؟",code:`cout << 7 / 2 << " " << 7 % 2;`,options:["3.5 1","3 1","3 0","4 1"],answer:1,exp:"قسمة int بتقص الكسر: 3، والباقي 1."},
+{type:"code",title:"اكتب كود: عدّ من 1 لـ n بـ while",text:"اقرأ n واطبع الأرقام من 1 لـ n بـ while.",checks:[["while"],["cin"],["cout"],["i++"]],loopPrint:true,model:`int main() {
+    int n, i = 1;
+    cin >> n;
+    while (i <= n) {
+        cout << i << " ";
+        i++;
+    }
+    return 0;
+}`,exp:"بداية وشرط وخطوة: التلاتة بتوع while."},
+{type:"code",title:"اكتب كود: أكبر رقمين بـ if",text:"اقرأ a و b واطبع الأكبر.",checks:[["cin"],["if"],["cout"]],model:`int main() {
+    int a, b;
+    cin >> a >> b;
+    if (a > b) cout << a;
+    else cout << b;
+    return 0;
+}`,exp:"شرط واحد بيقرر مين الأكبر."}
+]};
+const REVIEW_B={icon:"🔁",name:"مراجعة مجمعة: do-while وfor والأنماط",desc:"أسئلة مخلوطة من دروس اللوبس + كتابة كود.",qs:[
+{type:"guess",title:"كام مرة هيتطبع Hi؟",code:`int i = 10;
+do { cout << "Hi"; i++; } while (i < 5);`,options:["0","1","5","لا نهائي"],answer:1,exp:"do-while بتنفذ مرة على الأقل."},
+{type:"trace",title:"تتبع: مجموع الحلقة؟",code:`int sum = 0;
+for (int i = 1; i <= 5; i++) sum += i;
+cout << sum;`,options:["5","15","10","25"],answer:1,exp:"1+2+3+4+5=15."},
+{type:"fill",title:"أكمل: عدّ تنازلي",code:`for (int i = 5; i >= 1; ____)`,options:["i++","i--","i+=2","i=0"],answer:1,exp:"i-- بتنقص واحد كل مرة."},
+{type:"guess",title:"كام نجمة في الشكل؟",code:`for (int i = 1; i <= 3; i++)
+    for (int j = 1; j <= i; j++)
+        cout << "*";`,options:["3","6","9","5"],answer:1,exp:"1+2+3=6 نجوم."},
+{type:"code",title:"اكتب كود: جدول ضرب 3 بـ for",text:"اطبع مضاعفات 3 من 3 لـ 30.",checks:[["for"],["cout"]],loopPrint:true,model:`int main() {
+    for (int i = 1; i <= 10; i++)
+        cout << 3 * i << " ";
+    return 0;
+}`,exp:"اللوب بيعد والطباعة جواه بتتكرر."},
+{type:"code",title:"اكتب كود: مثلث نجوم 4 سطور",text:"بلوبين متداخلين ارسم مثلث نجوم.",checks:[["for"],["for"],["cout"],["endl","\\n"]],loopPrint:true,model:`int main() {
+    for (int i = 1; i <= 4; i++) {
+        for (int j = 1; j <= i; j++)
+            cout << "*";
+        cout << endl;
+    }
+    return 0;
+}`,exp:"الخارجي للسطور والداخلي للنجوم."}
+]};
+const REVIEW_C={icon:"🔁",name:"مراجعة مجمعة: الدوال والمصفوفات والنصوص",desc:"أسئلة مخلوطة من ٣ دروس + كتابة كود.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int dbl(int x) { return x * 2; }
+int main() { cout << dbl(dbl(3)); }`,options:["6","12","9","3"],answer:1,exp:"dbl(3)=6 وبعدين dbl(6)=12."},
+{type:"trace",title:"تتبع: أكبر عنصر؟",code:`int a[4] = {4, 8, 2, 6};
+int max = a[0];
+for (int i = 1; i < 4; i++) if (a[i] > max) max = a[i];
+cout << max;`,options:["4","8","6","2"],answer:1,exp:"الأكبر 8."},
+{type:"guess",title:"هيتطبع إيه؟",code:`string s = "code";
+cout << s[3] << s.length();`,options:["e4","d4","e3","c4"],answer:0,exp:"s[3] هي e والطول 4."},
+{type:"fill",title:"أكمل: دالة ترجع double",code:`____ avg(int a, int b) { return (a + b) / 2.0; }`,options:["void","double","int","char"],answer:1,exp:"نوع الرجوع double عشان المتوسط ممكن يكون عشري."},
+{type:"code",title:"اكتب دالة تجمع مصفوفة",text:"دالة sumArray تاخد مصفوفة وحجمها وترجع المجموع، وجرّبها واطبع.",checks:[["sumarray"],["for"],["return"],["cout"]],model:`int sumArray(int a[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++)
+        sum += a[i];
+    return sum;
+}
+int main() {
+    int a[3] = {1, 2, 3};
+    cout << sumArray(a, 3);
+    return 0;
+}`,exp:"المصفوفة بتتعدى للدالة مع حجمها."},
+{type:"code",title:"اكتب كود: عدّ حروف العلة في نص",text:"اقرأ نص وعدّ aeiou فيه واطبع العدد.",checks:[["string"],["cin"],["for"],["count"],["cout"]],model:`int main() {
+    string s;
+    cin >> s;
+    int count = 0;
+    for (int i = 0; i < s.length(); i++)
+        if (s[i]=='a'||s[i]=='e'||s[i]=='i'||s[i]=='o'||s[i]=='u') count++;
+    cout << count;
+    return 0;
+}`,exp:"بنفحص كل حرف ضد حروف العلة."}
+]};
+const REVIEW_D={icon:"🔁",name:"مراجعة مجمعة: المؤشرات والكلاسات وRecursion",desc:"أسئلة مخلوطة من ٣ دروس + كتابة كود.",qs:[
+{type:"guess",title:"هيتطبع إيه؟",code:`int x = 4;
+int& r = x;
+r = 10;
+cout << x;`,options:["4","10","14","خطأ"],answer:1,exp:"المرجع اسم تاني لـ x."},
+{type:"trace",title:"تتبع: sumTo(4)؟",code:`int sumTo(int n) {
+    if (n == 0) return 0;
+    return n + sumTo(n - 1);
+}`,options:["4","10","6","24"],answer:1,exp:"4+3+2+1=10."},
+{type:"fill",title:"أكمل: كونستركتور",code:`class Point {
+public:
+    int x, y;
+    ____(int a, int b) { x = a; y = b; }
+};`,options:["void","Point","init","new"],answer:1,exp:"الكونستركتور بنفس اسم الكلاس."},
+{type:"guess",title:"هيتطبع إيه؟",code:`int a[3] = {5, 6, 7};
+int* p = a;
+cout << *p + *(p + 2);`,options:["11","12","13","5"],answer:1,exp:"5+7=12."},
+{type:"code",title:"اكتب class لطالب بدرجة",text:"كلاس Student فيه name و grade ودالة print تطبعهم، وجرّبه.",checks:[["class"],["student"],["print"],["cout"]],model:`class Student {
+public:
+    string name;
+    int grade;
+    void print() { cout << name << " " << grade; }
+};
+int main() {
+    Student s;
+    s.name = "Ali"; s.grade = 90;
+    s.print();
+    return 0;
+}`,exp:"البيانات والدالة في كلاس واحد."},
+{type:"code",title:"اكتب recursion لقوة عدد",text:"دالة power(base, exp) بـ recursion وجرّبها واطبع.",checks:[["power("],["return"],["if"],["cout"]],model:`int power(int base, int exp) {
+    if (exp == 0) return 1;
+    return base * power(base, exp - 1);
+}
+int main() {
+    cout << power(2, 5);
+    return 0;
+}`,exp:"كل نداء بيضرب الأساس مرة وينقص الأس."}
+]};
+LEVELS.splice(3,0,REVIEW_A);
+LEVELS.splice(7,0,REVIEW_B);
+LEVELS.splice(12,0,REVIEW_C);
+LEVELS.splice(16,0,REVIEW_D);
+const AR_NUM=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠","١١","١٢","١٣","١٤","١٥","١٦","١٧","١٨","١٩","٢٠"];
+LEVELS.forEach((lv,i)=>{lv.name=lv.name.replace(/^المستوى [^:]+:\s*/,"");lv.name="المستوى "+AR_NUM[i]+": "+lv.name;});
 
 /* ============ STATE ============ */
-const KEY="ya_loops_v1";
+const KEY="ya_cpp_v2";
 let save=JSON.parse(localStorage.getItem(KEY)||'{"unlocked":1,"best":{},"stars":{}}');
-if(save.best&&save.best[5]!==undefined&&save.unlocked<7)save.unlocked=7; /* فتح مراجعة الامتحان لمن خلّص المستوى السادس قبل التحديث */
+
 let cur=null; // {level,idx,score,hearts,streak,answered,timerId,timeLeft,selected,codeChecked}
 const $=id=>document.getElementById(id);
 const TYPE_LABEL={guess:"🔮 خمّن الناتج",fill:"🧩 أكمل الفراغ",trace:"👣 تتبّع اللوب",code:"⌨️ اكتب كود"};
@@ -1124,8 +1576,8 @@ function validateCode(q,source){
     if(!body||body===";")problems.push("جسم اللوب فاضي، لازم يكون فيه شغل حقيقي.");
     if(lp.kw==="for"){
       const seg=lp.header.split(";");
-      if(seg.length!==3)problems.push("for لازم يكون فيها بداية؛ شرط؛ خطوة.");
-      else if((!seg[1].trim()||/^(true|1)$/.test(seg[1].trim()))&&!/\bbreak\b/.test(lp.body))
+      if(seg.length!==3&&!lp.header.includes(":"))problems.push("for لازم يكون فيها بداية؛ شرط؛ خطوة.");
+      else if(seg.length===3&&(!seg[1].trim()||/^(true|1)$/.test(seg[1].trim()))&&!/\bbreak\b/.test(lp.body))
         problems.push("لوب for من غير شرط وقوف واضح ممكن يبقى لا نهائي.");
     }
     if(lp.kw==="while"&&/^(true|1)$/.test(lp.header.trim())&&!/\bbreak\b/.test(lp.body))
@@ -1133,7 +1585,7 @@ function validateCode(q,source){
   }
 
   /* المتغير المطلوب لازم يُستخدم، مش يتعرف ويتساب */
-  const skipWords=new Set(["string","char","double","float","int","bool","cin","cout","endl","pow","for","while","do","if","else","switch","case","break","default","return","using","namespace"]);
+  const skipWords=new Set(["string","char","double","float","int","bool","cin","cout","endl","pow","for","while","do","if","else","switch","case","break","default","return","using","namespace","getline","struct","class","vector","map","public","private"]);
   const idents=[...new Set(chosenFlat.filter(a=>/^[a-z][a-z0-9]*$/.test(a)&&!skipWords.has(a)))];
   for(const v of idents)
     if(wordCount(raw,v)<2)problems.push("المتغير "+v+" مذكور مرة واحدة بس، لازم تستخدمه في الحل والطباعة أو الحساب.");
@@ -1160,12 +1612,12 @@ function validateCode(q,source){
 
   /* العملية المطلوبة لازم تكون في حساب أو شرط أو طباعة، مش سطر لوحده */
   for(const alt of [...new Set(chosenFlat)]){
-    if(!/[%*/+<>=]/.test(alt)||alt==="*"&&flat.includes("area")||/^[a-z_]\w*(\+\+|--)$/.test(alt))continue;
+    if(!/[%*/+<>=]/.test(alt)||alt.startsWith("int*")||alt==="*"&&flat.includes("area")||/^[a-z_]\w*(\+\+|--)$/.test(alt))continue;
     const pat=alt.replace(/\s+/g,"").split("").map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s*");
     const occ=[...raw.matchAll(new RegExp(pat,"g"))];
     const used=occ.some(m=>{
       const seg=raw.slice(Math.max(raw.lastIndexOf(";",m.index-1),raw.lastIndexOf("{",m.index-1),raw.lastIndexOf("}",m.index-1))+1,m.index);
-      return /(cout|return|\bif\s*\(|\bwhile\s*\(|\bfor\s*\(|\bswitch\s*\(|<<|>>|\+=|-=|\*=|\/=|%=|=(?!=)|\?)/.test(seg)||/(?:\+=|-=|\*=|\/=|%=)/.test(alt);
+      return /(cout|return|\bif\s*\(|\bwhile\s*\(|\bfor\s*\(|\bswitch\s*\(|<<|>>|\+=|-=|\*=|\/=|%=|=(?!=)|\?)/.test(seg)||/(?:\+=|-=|\*=|\/=|%=|=)/.test(alt);
     });
     if(occ.length&&!used)problems.push("في عملية مكتوبة لوحدها ومش داخلة في حساب أو شرط أو طباعة.");
   }
@@ -1191,7 +1643,7 @@ function validateCode(q,source){
         problems.push("اطبع النتيجة بعد ما تخلص حسابها، مش قبلها.");
     }else{
       const inLoop=loops.some(l=>couts.some(c=>c.index>=l.bodyStart&&c.index<l.bodyEnd));
-      const computed=/cout[^;]*([a-z_]\w*\s*[*+\/%]\s*[a-z0-9_]|\*)/.test(coutText);
+      const computed=/cout[^;]*([a-z_]\w*\s*[*+\/%]\s*[a-z0-9_]|\*|[a-z_]\w*\s*\()/.test(coutText);
       if(hasLoop&&!inLoop&&!computed)
         problems.push("الطباعة لازم تكون جوه اللوب أو تعرض قيمة محسوبة، مش نص ثابت بس.");
     }

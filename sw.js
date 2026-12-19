@@ -1,7 +1,7 @@
 // YA Loops Game service worker
 // Navigation: network-first (updates arrive without reinstalling), cache fallback offline.
 // Static assets: stale-while-revalidate.
-const CACHE = 'ya-loops-v5';
+const CACHE = 'ya-loops-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

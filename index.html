@@ -120,7 +120,7 @@ details.rcard[open] summary::after{content:" ▴"}
 .checklist li{padding-inline-start:4px}
 .exam-banner{background:linear-gradient(135deg,rgba(225,6,0,.18),rgba(245,197,24,.08));border:1px solid rgba(225,6,0,.5);border-radius:var(--radius);padding:18px;line-height:2;color:var(--silver);margin-bottom:14px}
 .exam-banner b{color:#fff}
-@media(max-width:560px){.wrap{padding:0 12px 44px}.topbar{margin:0 -12px 8px;padding:8px 12px}.brand img{width:44px;height:44px}.badge{display:none}.qcard{padding:16px}.stat{min-width:96px;padding:8px 10px}.brand small{display:none}.actions .btn{flex:1}}
+@media(max-width:560px){.wrap{padding:0 12px 44px}.topbar{margin:0 -12px 8px;padding:8px 12px}.brand img{width:44px;height:44px}.badge{display:none}.qcard{padding:16px}.stat{min-width:96px;padding:8px 10px}.brand small{display:none}.actions .btn{flex:1}.actions.code-actions{flex-direction:column}.actions.code-actions .btn{width:100%}}
 
 /* PWA install */
 .install-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:18px}
@@ -385,7 +385,7 @@ sort(v.begin(), v.end()); // 1 2 3</pre>
           <li>☐ النتيجة بتتطبع بعد اللوب مش جوّاه؟</li>
           <li>☐ كل قوس فتحته قفلته، وكل سطر مخلّص بـ <code>;</code>؟</li>
         </ul>
-        <p>خلصت؟ العب <b>المستوى التاسع: مراجعة الامتحان</b> فوق واختبر نفسك 🔥</p>
+        <p>خلصت الأساسيات واللوبس؟ العب <b>المستوى التاسع: مراجعة الأساسيات واللوبس</b> واختبر نفسك قبل ما تكمّل 🔥</p>
       </div>
     </div>
 
@@ -397,7 +397,7 @@ sort(v.begin(), v.end()); // 1 2 3</pre>
       <div><b>⌨️ اكتب كود</b>اكتب الحل بنفسك، واللعبة هتراجع البنية والكلمات الأساسية وتوريك الحل النموذجي.</div>
       <div><b>❤️ القلوب</b>عندك ٣ قلوب في كل محاولة، وكل ٣ إجابات صح ورا بعض تكسب قلب زيادة، لحد ٥ قلوب بالكتير.</div>
       <div><b>⭐ النجوم</b>٥٠٪ نجمة، ٧٥٪ نجمتين، ٩٠٪ تلات نجوم.</div>
-      <div><b>📝 مراجعة الامتحان</b>كل ٣ دروس فيه مراجعة مجمعة، وكل مستوى فيه كتابة كود.</div>
+      <div><b>📝 مراجعة مجمعة</b>كل ٣ دروس فيه مراجعة مجمعة، وكل مستوى فيه كتابة كود.</div>
       <div><b>⌨️ اختصارات</b>اختار برقم ١-٤ من الكيبورد، وEnter للتأكيد أو السؤال اللي بعده.</div>
     </div>
 
@@ -461,6 +461,7 @@ exp:"double بيخزن أرقام عشرية بدقة عالية. int للصحي
 exp:"علامة % بتجيب باقي القسمة. 17 فيها 3 خمسات = 15، والباقي 2."},
 {type:"code",title:"اكتب برنامج يقرأ اسم المستخدم ويطبع ترحيب بيه",text:"اقرأ الاسم في متغير string اسمه name، وبعدين اطبع: Hello وبعده الاسم.",checks:[["string","char"],["cin"],["name"],["cout"]],prints:["Hello"],
 model:`#include <iostream>
+#include <string>
 using namespace std;
 int main() {
     string name;
@@ -576,7 +577,7 @@ exp:"المضروب هو ضرب كل الأرقام من 1 لحد n. بنبدأ 
 {type:"fill",title:"أكمل الفراغ: مجموع الأرقام الموجبة لحد ما المستخدم يدخل 0",code:`int n, sum = 0;
 cin >> n;
 while (n != 0) {
-    sum += n;
+    if (n > 0) sum += n;
     ____;
 }
 cout << sum;`,options:["cout << n","cin >> n","sum = 0","break"],answer:1,
@@ -664,7 +665,7 @@ do {
 } while (choice != 0);`,
 exp:"دي أشهر استخدامات do-while: القائمة تظهر مرة على الأقل، وتتكرر لحد ما المستخدم يختار الخروج."}
 ]},
-{icon:"🎯",name:"المستوى ٥: for",desc:"مجاميع ومتوسطات ومكعبات وأعداد أولية وقوى بـ for.",qs:[
+{icon:"🎯",name:"المستوى ٥: for",desc:"مجاميع ومتوسطات ومكعبات وقوى بـ for.",qs:[
 {type:"guess",title:"مجموع أول 10 أرقام هيطلع كام؟",code:`int sum = 0;
 for (int i = 1; i <= 10; i++)
     sum += i;
@@ -741,6 +742,7 @@ exp:"كل سطر فيه 4 نجوم، وعندنا 4 سطور، فيطلع مرب
 model:`int n;
 bool isPrime = true;
 cin >> n;
+if (n < 2) isPrime = false;
 for (int i = 2; i < n; i++) {
     if (n % i == 0) {
         isPrime = false;
@@ -776,7 +778,7 @@ model:`for (int i = 1; i <= 5; i++) {
 }`,
 exp:"اللوب الخارجي بيختار الرقم، والداخلي بيضربه في 1 لـ 5. كده الجدول كله بيتبني سطر سطر. أحسنت يا بطل! 🏆"}
 ]},
-{icon:"📝",name:"المستوى ٧: مراجعة الامتحان",desc:"أسئلة مخلوطة من Structured Programming كلها لحد الـ Loops: أولويات، تتبّع، أرقام، وأنماط.",qs:[
+{icon:"📝",name:"مراجعة الأساسيات واللوبس",desc:"أسئلة مخلوطة من Structured Programming كلها لحد الـ Loops: أولويات، تتبّع، أرقام، وأنماط.",qs:[
 {type:"guess",title:"هيتطبع إيه؟ (أولوية العمليات)",hint:"الضرب بيتنفذ قبل الجمع.",code:`cout << 2 + 3 * 4;`,options:["20","14","24","9"],answer:1,
 exp:"الضرب أقوى من الجمع، فبنحسب 3×4=12 الأول، وبعدين 2+12=14. الأقواس بس هي اللي تغيّر الترتيب."},
 {type:"guess",title:"هيتطبع إيه؟ (x++ و ++x)",hint:"واحدة بتطبع قبل الزيادة، والتانية بتزوّد قبل الطباعة.",code:`int x = 5;
@@ -864,12 +866,14 @@ while (i <= 20) {
 }
 cout << count;`,options:["3","4","5","10"],answer:1,
 exp:"i بتاخد 2 ثم 4 ثم 8 ثم 16، وبعدها 32 فالشرط يبقى غلط. يعني الجسم اتنفذ 4 مرات."},
-{type:"code",title:"اكتب كود: متوسط أرقام موجبة لحد إدخال 0",text:"اقرأ أرقام واجمعها وعدّها لحد ما يدخل 0، وبعدين اطبع المتوسط كرقم عشري.",hint:"محتاج sum و count، والقسمة على count كـ double.",checks:[["while","do"],["sum"],["count"],["cout"]],
+{type:"code",title:"اكتب كود: متوسط أرقام موجبة لحد إدخال 0",text:"اقرأ أرقام واجمع الموجب منها وعدّه لحد ما يدخل 0، وبعدين اطبع المتوسط كرقم عشري.",hint:"محتاج sum و count، والقسمة على count كـ double.",checks:[["while","do"],["sum"],["count"],["cout"]],
 model:`int n, sum = 0, count = 0;
 cin >> n;
 while (n != 0) {
-    sum += n;
-    count++;
+    if (n > 0) {
+        sum += n;
+        count++;
+    }
     cin >> n;
 }
 if (count > 0)
@@ -894,7 +898,8 @@ int main() { cout << square(5); }`,options:["5","10","25","خطأ"],answer:2,exp
 {type:"guess",title:"هيتطبع إيه؟ (تمرير بالقيمة)",code:`void inc(int x) { x++; }
 int main() { int a = 5; inc(a); cout << a; }`,options:["6","5","0","خطأ"],answer:1,exp:"الدالة خدت نسخة من a، فالأصل فضل 5. عشان تعدّل الأصل عدّي بالمرجع &."},
 {type:"fill",title:"أكمل: تعديل الأصل بالمرجع",code:`void inc(int____ x) { x++; }`,options:["*","&","#","+"],answer:1,exp:"int& x يعني x اسم تاني للمتغير الأصلي."},
-{type:"trace",title:"تتبع: ناتج add(2,3) + add(1,1)؟",code:`int add(int a, int b) { return a + b; }`,options:["5","7","6","8"],answer:1,exp:"الأولى 5 والتانية 2، المجموع 7."},
+{type:"trace",title:"تتبع: ناتج add(2,3) + add(1,1)؟",code:`int add(int a, int b) { return a + b; }
+int main() { cout << add(2, 3) + add(1, 1); }`,options:["5","7","6","8"],answer:1,exp:"الأولى 5 والتانية 2، المجموع 7."},
 {type:"guess",title:"إيه اللي يحصل عند return؟",code:`int f() { return 3; cout << "Hi"; }`,options:["يطبع Hi ويرجع 3","يرجع 3 وميطبعش","خطأ ترجمة","يرجع 0"],answer:1,exp:"return بتوقف الدالة فورًا، اللي بعدها مش بيتنفذ."},
 {type:"code",title:"اكتب دالة max2 ترجع الأكبر من رقمين",text:"عرّف int max2(int a, int b) ترجع الأكبر، وناديها في main واطبع النتيجة.",checks:[["max2"],["return"],["if","?"],["cout"]],model:`int max2(int a, int b) {
     if (a > b) return a;
@@ -959,14 +964,21 @@ for (int i = 0; i < s.length(); i++)
     if (s[i] == 'a') count++;
 cout << count;`,options:["2","3","6","1"],answer:1,exp:"banana فيها a ثلاث مرات."},
 {type:"fill",title:"أكمل: مقارنة نصين",code:`if (s1 ____ s2) cout << "same";`,options:["=","==","+","&"],answer:1,exp:"المقارنة بـ ==، و= دي إسناد."},
-{type:"code",title:"اكتب كود: اعكس نص",text:"اقرأ string s، واطبع حروفها بالعكس بلوب من الآخر للأول.",checks:[["string"],["cin"],["for","while"],["cout"]],loopPrint:true,model:`int main() {
+{type:"code",title:"اكتب كود: اعكس نص",text:"اقرأ string s، واطبع حروفها بالعكس بلوب من الآخر للأول.",checks:[["string"],["cin"],["for","while"],["cout"]],loopPrint:true,model:`#include <iostream>
+#include <string>
+using namespace std;
+int main() {
     string s;
     cin >> s;
-    for (int i = s.length() - 1; i >= 0; i--)
+    int n = s.length();
+    for (int i = n - 1; i >= 0; i--)
         cout << s[i];
     return 0;
 }`,exp:"بنبدأ من آخر حرف (الطول ناقص واحد) وننقص لحد صفر."},
-{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for","while"],["count"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for","while"],["count"],["cout"]],model:`#include <iostream>
+#include <string>
+using namespace std;
+int main() {
     string s;
     getline(cin, s);
     int count = 0;
@@ -1035,7 +1047,10 @@ public:
 int main() { Counter c; c.inc(); c.inc(); cout << c.n; }`,options:["0","1","2","خطأ"],answer:2,exp:"inc اتنادت مرتين، فـ n بقت 2."},
 {type:"guess",title:"الفرق الأساسي struct وclass؟",code:`struct A { int x; };
 class B { int x; };`,options:["مفيش فرق خالص","struct أعضاؤها public افتراضيًا وclass private","class أسرع","struct مفيهاش دوال"],answer:1,exp:"الفرق الافتراضي: struct public وclass private."},
-{type:"code",title:"اكتب struct لطالب واطبع بياناته",text:"عرّف struct Student فيه name و grade، واعمل كائن واطبع اسمه ودرجته.",checks:[["struct"],["student"],["cout"]],model:`struct Student {
+{type:"code",title:"اكتب struct لطالب واطبع بياناته",text:"عرّف struct Student فيه name و grade، واعمل كائن واطبع اسمه ودرجته.",checks:[["struct"],["student"],["cout"]],model:`#include <iostream>
+#include <string>
+using namespace std;
+struct Student {
     string name;
     int grade;
 };
@@ -1073,7 +1088,9 @@ int main() { cout << fact(4); }`,options:["12","24","4","16"],answer:1,exp:"4! =
 }`,options:["2","3","5","4"],answer:1,exp:"fib(4)=fib(3)+fib(2)=2+1=3."},
 {type:"fill",title:"أكمل: بحث خطي، لقينا العنصر",code:`for (int i = 0; i < n; i++)
     if (a[i] == target) ____ i;`,options:["break","return","cout","continue"],answer:1,exp:"return i بترجع مكان العنصر وتوقف البحث."},
-{type:"guess",title:"البحث الثنائي بيشتغل على إيه؟",code:`// binary search`,options:["أي مصفوفة","مصفوفة مترتبة بس","نصوص بس","مصفوفة فاضية"],answer:1,exp:"لازم مترتبة عشان نعرف نروح يمين ولا شمال."},
+{type:"guess",title:"البحث الثنائي بيشتغل على إيه؟",code:`int a[] = {2, 5, 8, 12, 16};
+int lo = 0, hi = 4;
+int mid = (lo + hi) / 2; // a[mid] = 8`,options:["أي مصفوفة","مصفوفة مترتبة بس","نصوص بس","مصفوفة فاضية"],answer:1,exp:"لازم مترتبة عشان نعرف نروح يمين ولا شمال."},
 {type:"code",title:"اكتب دالة recursion لمجموع 1..n",text:"عرّف int sumTo(int n) بحالة وقوف، وجرّبها على 5 واطبع (المفروض 15).",checks:[["sumto"],["return"],["if"],["cout"]],model:`int sumTo(int n) {
     if (n == 0) return 0;
     return n + sumTo(n - 1);
@@ -1110,7 +1127,10 @@ v.push_back(1); v.push_back(2); v.pop_back();
 cout << v.size();`,options:["2","1","0","3"],answer:1,exp:"زودنا اتنين وشيلنا واحد، فاضل واحد."},
 {type:"fill",title:"أكمل: لوب مختصرة على vector",code:`for (int x ____ v) cout << x;`,options:[":","in","=",";"],answer:0,exp:"for (int x : v) بيمشي على كل عنصر."},
 {type:"guess",title:"sort محتاجة أنهي مكتبة؟",code:`sort(v.begin(), v.end());`,options:["<string>","<algorithm>","<map>","<cmath>"],answer:1,exp:"sort موجودة في <algorithm>."},
-{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for","while"],["sum"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for","while"],["sum"],["cout"]],model:`#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
     vector<int> grades = {80, 90, 70};
     int sum = 0;
     for (int g : grades)
@@ -1118,7 +1138,11 @@ cout << v.size();`,options:["2","1","0","3"],answer:1,exp:"زودنا اتنين
     cout << sum;
     return 0;
 }`,exp:"اللوب المختصرة مشيت على كل درجة وجمعتها."},
-{type:"code",title:"المشروع الأخير: دفتر درجات بـ map",text:"استخدم map من اسم لدرجة، حط طالبين، واطبع درجة واحد منهم.",checks:[["map"],["cout"]],mapAssign:2,model:`int main() {
+{type:"code",title:"المشروع الأخير: دفتر درجات بـ map",text:"استخدم map من اسم لدرجة، حط طالبين، واطبع درجة واحد منهم.",checks:[["map"],["cout"]],mapAssign:2,model:`#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+int main() {
     map<string, int> grades;
     grades["Ali"] = 90;
     grades["Mona"] = 95;
@@ -1146,7 +1170,7 @@ cout << sum;`,options:["4","10","6","0"],answer:1,exp:"1+2+3+4=10."},
     }
     return 0;
 }`,exp:"بداية وشرط وخطوة: التلاتة بتوع while."},
-{type:"code",title:"اكتب كود: أكبر رقمين بـ if",text:"اقرأ a و b واطبع الأكبر.",checks:[["cin"],["if"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: أكبر رقم من رقمين بـ if",text:"اقرأ a و b واطبع الأكبر.",checks:[["cin"],["if"],["cout"]],model:`int main() {
     int a, b;
     cin >> a >> b;
     if (a > b) cout << a;
@@ -1199,7 +1223,10 @@ int main() {
     cout << sumArray(a, 3);
     return 0;
 }`,exp:"المصفوفة بتتعدى للدالة مع حجمها."},
-{type:"code",title:"اكتب كود: عدّ حروف العلة في نص",text:"اقرأ نص وعدّ aeiou فيه واطبع العدد.",checks:[["string"],["cin"],["for","while"],["count"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: عدّ حروف العلة في نص",text:"اقرأ نص وعدّ aeiou فيه واطبع العدد.",checks:[["string"],["cin"],["for","while"],["count"],["cout"]],model:`#include <iostream>
+#include <string>
+using namespace std;
+int main() {
     string s;
     cin >> s;
     int count = 0;
@@ -1226,7 +1253,10 @@ public:
 {type:"guess",title:"هيتطبع إيه؟",code:`int a[3] = {5, 6, 7};
 int* p = a;
 cout << *p + *(p + 2);`,options:["11","12","13","5"],answer:1,exp:"5+7=12."},
-{type:"code",title:"اكتب class لطالب بدرجة",text:"كلاس Student فيه name و grade ودالة print تطبعهم، وجرّبه.",checks:[["class"],["student"],["print"],["cout"]],model:`class Student {
+{type:"code",title:"اكتب class لطالب بدرجة",text:"كلاس Student فيه name و grade ودالة print تطبعهم، وجرّبه.",checks:[["class"],["student"],["print"],["cout"]],model:`#include <iostream>
+#include <string>
+using namespace std;
+class Student {
 public:
     string name;
     int grade;
@@ -1346,7 +1376,7 @@ function renderQ(){
   if(q.code)h+=`<pre class="code">${hl(q.code)}</pre>`;
   if(q.type==="code"){
     h+=`<textarea class="codein" id="codeIn" placeholder="// اكتب الكود هنا..." spellcheck="false"></textarea>
-    <div class="actions"><button class="btn" id="checkBtn" onclick="checkCode()">✔️ راجع الكود</button>
+    <div class="actions code-actions"><button class="btn" id="checkBtn" onclick="checkCode()">✔️ راجع الكود</button>
     <button class="btn ghost" id="revealBtn" onclick="revealCode(false)" disabled>👀 شوف الحل النموذجي (اكتب 30 حرف الأول)</button></div>
     <div id="codeArea"></div>`;
   }else{

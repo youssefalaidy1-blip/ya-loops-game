@@ -564,7 +564,7 @@ while (i <= 5) {
 }
 cout << product;`,options:["15","60","120","25"],answer:2,
 exp:"بنضرب 1×2×3×4×5=120. لاحظ إن product بدأت بـ 1 مش 0، لأن الضرب في صفر بيبوّظ كل حاجة."},
-{type:"code",title:"اكتب كود يحسب مضروب رقم (Factorial)",text:"اقرأ n، واحسب n! بـ while (مثال: 5! = 120)، واطبع النتيجة.",checks:[["while"],["fact","result","product"],["*=","=fact*","=result*"],["i++","n--"],["cout"]],
+{type:"code",title:"اكتب كود يحسب مضروب رقم (Factorial)",text:"اقرأ n، واحسب n! بـ while (مثال: 5! = 120)، واطبع النتيجة.",checks:[["while"],["fact","result","product"],["*=","=fact*","=result*"],["i++","n--","--n"],["cout"]],
 model:`int n, i = 1, fact = 1;
 cin >> n;
 while (i <= n) {
@@ -695,7 +695,7 @@ cin >> n;
 for (int i = 1; i <= n; i++)
     cout << i * i * i << " ";`,
 exp:"كل دورة بنطبع مكعب الرقم الحالي. لو n=4 الناتج: 1 8 27 64."},
-{type:"code",title:"اكتب كود: مجموع الأرقام الفردية من 1 لـ n",text:"اقرأ n، واجمع الفردي بس (بخطوة 2 أو بشرط %)، واطبع المجموع.",checks:[["for"],["sum"],["i+=2","%2","% 2"],["cout"]],
+{type:"code",title:"اكتب كود: مجموع الأرقام الفردية من 1 لـ n",text:"اقرأ n، واجمع الفردي بس (بخطوة 2 أو بشرط %)، واطبع المجموع.",checks:[["for","while"],["sum"],["i+=2","%2","% 2"],["cout"]],
 model:`int n, sum = 0;
 cin >> n;
 for (int i = 1; i <= n; i += 2)
@@ -730,7 +730,7 @@ for (int i = 1; i <= 4; i++) {
     cout << endl;
 }`,options:["1 2 3","4 5 6","7 8 9 10","3 3 3"],answer:1,
 exp:"num بتزيد ومبترجعش لورا: السطر الأول 1، التاني 2 3، التالت 4 5 6، الرابع 7 8 9 10."},
-{type:"code",title:"اكتب كود يرسم مربع نجوم 4×4",text:"بلوبين متداخلين: الخارجي للسطور والداخلي للنجوم، و endl بعد كل سطر.",checks:[["for"],["for"],["*"],["endl","\\n"]],loopPrint:true,
+{type:"code",title:"اكتب كود يرسم مربع نجوم 4×4",text:"بلوبين متداخلين: الخارجي للسطور والداخلي للنجوم، و endl بعد كل سطر.",checks:[["for","while"],["for","while"],["*"],["endl","\\n"]],loopPrint:true,
 model:`for (int i = 1; i <= 4; i++) {
     for (int j = 1; j <= 4; j++)
         cout << "* ";
@@ -755,7 +755,7 @@ exp:"الرقم الأولي مبيتقسمش غير على 1 ونفسه. أول
     cout << endl;
 }`,options:["4","10","16","7"],answer:1,
 exp:"السطور فيها 1+2+3+4=10 نجوم. ده نفس مجموع أول 4 أرقام اللي شفناه قبل كده."},
-{type:"code",title:"اكتب كود يرسم ماسة (Diamond) نجوم",text:"جزء علوي مثلث بيكبر وجزء سفلي مثلث بيصغر، مع مسافات قبل النجوم عشان الشكل يتوسط. (5 سطور على الأقل)",checks:[["for"],["*"],["cout"],["endl","\\n"]],loopPrint:true,
+{type:"code",title:"اكتب كود يرسم ماسة (Diamond) نجوم",text:"جزء علوي مثلث بيكبر وجزء سفلي مثلث بيصغر، مع مسافات قبل النجوم عشان الشكل يتوسط. (5 سطور على الأقل)",checks:[["for","while"],["*"],["cout"],["endl","\\n"]],loopPrint:true,
 model:`int n = 3;
 for (int i = 1; i <= n; i++) {
     for (int s = 1; s <= n - i; s++) cout << " ";
@@ -768,7 +768,7 @@ for (int i = n - 1; i >= 1; i--) {
     cout << endl;
 }`,
 exp:"الماسة مثلثين: واحد بيكبر وواحد بيصغر. المسافات بتقل كل ما النجوم تزيد، وعدد النجوم فردي: 1، 3، 5."},
-{type:"code",title:"تحدي أخير: جدول ضرب كامل من 1 لـ 5",text:"بلوبين متداخلين اطبع جدول الضرب: كل سطر فيه مضاعفات رقم من 1 لـ 5.",checks:[["for"],["for"],["i*j","j*i"],["cout"],["endl","\\n"]],loopPrint:true,
+{type:"code",title:"تحدي أخير: جدول ضرب كامل من 1 لـ 5",text:"بلوبين متداخلين اطبع جدول الضرب: كل سطر فيه مضاعفات رقم من 1 لـ 5.",checks:[["for","while"],["for","while"],["i*j","j*i"],["cout"],["endl","\\n"]],loopPrint:true,
 model:`for (int i = 1; i <= 5; i++) {
     for (int j = 1; j <= 5; j++)
         cout << i * j << "\\t";
@@ -839,7 +839,7 @@ exp:"عند i=4 بيتنفذ break قبل الطباعة، فاللي اتطبع
     cout << endl;
 }`,options:["j","i","*","i + j"],answer:1,
 exp:"بنطبع i نفسه كل مرة، فالسطر التالت مثلًا بيطبع 333. لو طبعنا j كان الشكل 123."},
-{type:"code",title:"اكتب كود: مضاعفات 3 لحد n وعدّها",text:"اقرأ n، واطبع مضاعفات 3 من 3 لحد n، وفي الآخر اطبع عددها.",hint:"امشِ بخطوة 3 أو افحص %3.",checks:[["for"],["count"],["i+=3","%3","% 3"],["cout"]],loopPrint:true,
+{type:"code",title:"اكتب كود: مضاعفات 3 لحد n وعدّها",text:"اقرأ n، واطبع مضاعفات 3 من 3 لحد n، وفي الآخر اطبع عددها.",hint:"امشِ بخطوة 3 أو افحص %3.",checks:[["for","while"],["count"],["i+=3","%3","% 3"],["cout"]],loopPrint:true,
 model:`int n, count = 0;
 cin >> n;
 for (int i = 3; i <= n; i += 3) {
@@ -934,7 +934,7 @@ cout << a[3];`,options:["يطبع 3","خروج برّه حدود المصفوف�
     cout << sum;
     return 0;
 }`,exp:"اللوب بيمشي على الخانات من 0 لـ 4 ويجمع."},
-{type:"code",title:"اكتب كود: أكبر عنصر في مصفوفة",text:"عرّف مصفوفة، وابدأ max بأول عنصر، وقارن الباقي واطبع الأكبر.",checks:[["for"],["max"],["if"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: أكبر عنصر في مصفوفة",text:"عرّف مصفوفة، وابدأ max بأول عنصر، وقارن الباقي واطبع الأكبر.",checks:[["for","while"],["max"],["if"],["cout"]],model:`int main() {
     int a[5] = {3, 9, 2, 7, 5};
     int max = a[0];
     for (int i = 1; i < 5; i++)
@@ -959,14 +959,14 @@ for (int i = 0; i < s.length(); i++)
     if (s[i] == 'a') count++;
 cout << count;`,options:["2","3","6","1"],answer:1,exp:"banana فيها a ثلاث مرات."},
 {type:"fill",title:"أكمل: مقارنة نصين",code:`if (s1 ____ s2) cout << "same";`,options:["=","==","+","&"],answer:1,exp:"المقارنة بـ ==، و= دي إسناد."},
-{type:"code",title:"اكتب كود: اعكس نص",text:"اقرأ string s، واطبع حروفها بالعكس بلوب من الآخر للأول.",checks:[["string"],["cin"],["for"],["cout"]],loopPrint:true,model:`int main() {
+{type:"code",title:"اكتب كود: اعكس نص",text:"اقرأ string s، واطبع حروفها بالعكس بلوب من الآخر للأول.",checks:[["string"],["cin"],["for","while"],["cout"]],loopPrint:true,model:`int main() {
     string s;
     cin >> s;
     for (int i = s.length() - 1; i >= 0; i--)
         cout << s[i];
     return 0;
 }`,exp:"بنبدأ من آخر حرف (الطول ناقص واحد) وننقص لحد صفر."},
-{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for"],["count"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for","while"],["count"],["cout"]],model:`int main() {
     string s;
     getline(cin, s);
     int count = 0;
@@ -1082,7 +1082,7 @@ int main() {
     cout << sumTo(5);
     return 0;
 }`,exp:"كل نداء بيضيف n لمجموع اللي قبله، وحالة الوقوف عند صفر."},
-{type:"code",title:"اكتب Bubble Sort بسيط",text:"رتّب مصفوفة صغيرة بلوبين ومقارنة الجيران والتبديل، واطبعها مترتبة.",checks:[["for"],["for"],["if"],["temp"],["cout"]],loopPrint:true,model:`int main() {
+{type:"code",title:"اكتب Bubble Sort بسيط",text:"رتّب مصفوفة صغيرة بلوبين ومقارنة الجيران والتبديل، واطبعها مترتبة.",checks:[["for","while"],["for","while"],["if"],["temp"],["cout"]],loopPrint:true,model:`int main() {
     int a[5] = {5, 2, 4, 1, 3};
     for (int i = 0; i < 5; i++)
         for (int j = 0; j < 4 - i; j++)
@@ -1110,7 +1110,7 @@ v.push_back(1); v.push_back(2); v.pop_back();
 cout << v.size();`,options:["2","1","0","3"],answer:1,exp:"زودنا اتنين وشيلنا واحد، فاضل واحد."},
 {type:"fill",title:"أكمل: لوب مختصرة على vector",code:`for (int x ____ v) cout << x;`,options:[":","in","=",";"],answer:0,exp:"for (int x : v) بيمشي على كل عنصر."},
 {type:"guess",title:"sort محتاجة أنهي مكتبة؟",code:`sort(v.begin(), v.end());`,options:["<string>","<algorithm>","<map>","<cmath>"],answer:1,exp:"sort موجودة في <algorithm>."},
-{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for"],["sum"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for","while"],["sum"],["cout"]],model:`int main() {
     vector<int> grades = {80, 90, 70};
     int sum = 0;
     for (int g : grades)
@@ -1169,7 +1169,7 @@ cout << sum;`,options:["5","15","10","25"],answer:1,exp:"1+2+3+4+5=15."},
         cout << 3 * i << " ";
     return 0;
 }`,exp:"اللوب بيعد والطباعة جواه بتتكرر."},
-{type:"code",title:"اكتب كود: مثلث نجوم 4 سطور",text:"بلوبين متداخلين ارسم مثلث نجوم.",checks:[["for"],["for"],["cout"],["endl","\\n"]],loopPrint:true,model:`int main() {
+{type:"code",title:"اكتب كود: مثلث نجوم 4 سطور",text:"بلوبين متداخلين ارسم مثلث نجوم.",checks:[["for","while"],["for","while"],["cout"],["endl","\\n"]],loopPrint:true,model:`int main() {
     for (int i = 1; i <= 4; i++) {
         for (int j = 1; j <= i; j++)
             cout << "*";
@@ -1188,7 +1188,7 @@ cout << max;`,options:["4","8","6","2"],answer:1,exp:"الأكبر 8."},
 {type:"guess",title:"هيتطبع إيه؟",code:`string s = "code";
 cout << s[3] << s.length();`,options:["e4","d4","e3","c4"],answer:0,exp:"s[3] هي e والطول 4."},
 {type:"fill",title:"أكمل: دالة ترجع double",code:`____ avg(int a, int b) { return (a + b) / 2.0; }`,options:["void","double","int","char"],answer:1,exp:"نوع الرجوع double عشان المتوسط ممكن يكون عشري."},
-{type:"code",title:"اكتب دالة تجمع مصفوفة",text:"دالة sumArray تاخد مصفوفة وحجمها وترجع المجموع، وجرّبها واطبع.",checks:[["sumarray"],["for"],["return"],["cout"]],model:`int sumArray(int a[], int n) {
+{type:"code",title:"اكتب دالة تجمع مصفوفة",text:"دالة sumArray تاخد مصفوفة وحجمها وترجع المجموع، وجرّبها واطبع.",checks:[["sumarray"],["for","while"],["return"],["cout"]],model:`int sumArray(int a[], int n) {
     int sum = 0;
     for (int i = 0; i < n; i++)
         sum += a[i];
@@ -1199,7 +1199,7 @@ int main() {
     cout << sumArray(a, 3);
     return 0;
 }`,exp:"المصفوفة بتتعدى للدالة مع حجمها."},
-{type:"code",title:"اكتب كود: عدّ حروف العلة في نص",text:"اقرأ نص وعدّ aeiou فيه واطبع العدد.",checks:[["string"],["cin"],["for"],["count"],["cout"]],model:`int main() {
+{type:"code",title:"اكتب كود: عدّ حروف العلة في نص",text:"اقرأ نص وعدّ aeiou فيه واطبع العدد.",checks:[["string"],["cin"],["for","while"],["count"],["cout"]],model:`int main() {
     string s;
     cin >> s;
     int count = 0;
@@ -1359,14 +1359,14 @@ function renderQ(){
   }
   h+=`<div class="actions"><button class="btn ghost" id="hintBtn" onclick="showHint()">💡 تلميح</button></div><div id="hintBox"></div>`;
   h+=`<div class="feedback" id="fb"></div>
-      <div class="actions hidden" id="nextRow"><button class="btn" onclick="nextQ()">${cur.idx+1<lv.qs.length?"السؤال اللي بعده ←":"شوف النتيجة 🏁"}</button></div>`;
+      <div class="actions hidden" id="nextRow"><button class="btn" id="nextBtn" onclick="nextQ()">${cur.idx+1<lv.qs.length?"السؤال اللي بعده ←":"شوف النتيجة 🏁"}</button></div>`;
   $("qcard").innerHTML=h;const ci=$("codeIn");if(ci)ci.addEventListener("input",()=>{const b=$("revealBtn");if(b)b.disabled=ci.value.trim().length<30;});startTimer();
 }
 function showHint(){
   const q=LEVELS[cur.level].qs[cur.idx];
   const generic={guess:"امشِ على الكود سطر سطر واكتب قيمة كل متغير على ورقة.",fill:"اسأل نفسك: إيه اللي يخلي الشرط أو اللوب يشتغل صح ويقف في الوقت الصح؟",trace:"اعمل جدول صغير لقيم المتغيرات بعد كل دورة.",code:"ابدأ بالمتغيرات، بعدين اللوب أو الشرط، وفي الآخر الطباعة."};
   $("hintBox").innerHTML=`<div class="hintbox">💡 ${esc(q.hint||generic[q.type]||"ركّز في أول سطرين من الكود.")}</div>`;
-  const b=$("hintBtn");if(b)b.disabled=true;
+  const b=$("hintBtn");if(b){b.disabled=true;b.blur();}
 }
 function pick(i){
   if(cur.answered)return;cur.selected=i;
@@ -1386,7 +1386,8 @@ function award(points,ok){
     if(cur.streak%3===0&&cur.hearts<5)cur.hearts++;}
   else{cur.streak=0;cur.hearts--;
     const q=LEVELS[cur.level].qs[cur.idx];
-    if(q&&!cur.wrong.includes(q.title))cur.wrong.push(q.title);}
+    const qid=cur.level+":"+cur.idx;
+    if(q&&!cur.wrong.some(w=>w.id===qid))cur.wrong.push({id:qid,title:q.title+" (سؤال "+AR_NUM[cur.idx]+")"});}
   hud();
 }
 function answerMCQ(sel,timeout){
@@ -1545,9 +1546,13 @@ function validateCode(q,source){
   const code=normalize(raw);
   const problems=[];
   const seen={},chosen=[];
+  const loopCount=loopParts(raw).length;
   const missing=q.checks.filter((group,gi)=>{
     const key=JSON.stringify(group);seen[key]=(seen[key]||0)+1;
-    const alt=group.find(a=>countCheck(raw,code,a)>=seen[key]);
+    /* مجموعة لوب عامة (for أو while): أي لوب يتحسب، حتى لو متداخلين ومخلوطين */
+    const loopAny=group.includes("for")&&group.includes("while");
+    const alt=loopAny?(loopCount>=seen[key]?(wordCount(raw,"for")?"for":"while"):null)
+      :group.find(a=>countCheck(raw,code,a)>=seen[key]);
     chosen[gi]=alt?alt.toLowerCase().trim():null;
     return !alt;
   });
@@ -1606,8 +1611,9 @@ function validateCode(q,source){
         .filter(v=>!["true","false","cin","cout","endl","length","size"].includes(v)))];
       const changesInside=condVars.some(v=>
         assignmentsOf(lp.body,v).length>0||
-        new RegExp("\\bcin\\s*>>\\s*"+v+"\\b").test(lp.body)||
-        new RegExp("\\bgetline\\s*\\(\\s*cin\\s*,\\s*"+v+"\\b").test(lp.body));
+        assignmentsOf(lp.header,v).length>0||
+        new RegExp("\\bcin\\s*>>\\s*"+v+"\\b").test(lp.body+" "+lp.header)||
+        new RegExp("\\bgetline\\s*\\(\\s*cin\\s*,\\s*"+v+"\\b").test(lp.body+" "+lp.header));
       if(condVars.length&&!changesInside&&!/\bbreak\b/.test(lp.body))
         problems.push("متغير شرط اللوب ("+condVars.join("، ")+") مش بيتغيّر جوه اللوب، كده اللوب ممكن يبقى لا نهائي. حط التغيير جوه جسم اللوب مش براه.");
     }
@@ -1773,7 +1779,7 @@ function finishLevel(completed){
   $("game").classList.add("hidden");$("result").classList.remove("hidden");
   const last=cur.level===LEVELS.length-1;
   const confetti=passed?`<div class="confetti">${Array.from({length:26},(_,i)=>`<i style="inset-inline-start:${(i*37)%100}%;background:${["#e10600","#f5c518","#c9ccd1","#22c55e"][i%4]};animation-delay:${(i%9)*0.12}s"></i>`).join("")}</div>`:"";
-  const mistakes=cur.wrong.length?`<div class="mistakes"><b>📌 راجع دول قبل الامتحان:</b><br>${cur.wrong.map(t=>"• "+esc(t)).join("<br>")}</div>`:`<div class="mistakes">🌟 مفيش غلطات في المحاولة دي. جاهز للامتحان!</div>`;
+  const mistakes=cur.wrong.length?`<div class="mistakes"><b>📌 راجع دول قبل الامتحان:</b><br>${cur.wrong.map(w=>"• "+esc(typeof w==="string"?w:w.title)).join("<br>")}</div>`:`<div class="mistakes">🌟 مفيش غلطات في المحاولة دي. جاهز للامتحان!</div>`;
   $("resultCard").innerHTML=`
     ${confetti}<div class="big">${!completed?"💔":passed?(last?"🏆":"🎉"):"💪"}</div>
     <h2>${!completed?"خلصت القلوب!":passed?(last?"خلصت اللعبة كلها يا بطل!":"أحسنت! فتحت المستوى اللي بعده"):"قربت! محتاج ٥٠٪ على الأقل"}</h2>
@@ -1799,10 +1805,17 @@ function shareResult(){
 document.addEventListener("keydown",e=>{
   if(!cur||$("game").classList.contains("hidden"))return;
   if(/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
-  if(e.key==="Enter"&&document.activeElement.tagName==="BUTTON")return;
   const q=LEVELS[cur.level].qs[cur.idx];
-  if(e.key>="1"&&e.key<="4"&&q.type!=="code"&&!cur.answered)pick(Number(e.key)-1);
+  /* الأرقام العربية ١-٤ والمشرقية ۱۲۳۴ زي الغربية 1-4 */
+  const digit={"١":"1","٢":"2","٣":"3","٤":"4","۱":"1","۲":"2","۳":"3","۴":"4"}[e.key]||e.key;
+  if(digit>="1"&&digit<="4"&&q.type!=="code"&&!cur.answered)pick(Number(digit)-1);
   else if(e.key==="Enter"){
+    const ae=document.activeElement;
+    /* Enter على اختيار اخترته بالماوس أو زرار التأكيد/التالي بيأكد،
+       وباقي الأزرار (تلميح/حل/تقييم) بتشتغل بضغطتها الطبيعية */
+    if(ae.tagName==="BUTTON"&&!ae.classList.contains("opt")&&ae.id!=="checkBtn"&&ae.id!=="nextBtn")return;
+    if(q.type==="code"&&!cur.answered)return;
+    e.preventDefault();
     if(cur.answered)nextQ();
     else if(q.type!=="code"&&cur.selected>=0)answerMCQ(cur.selected);
   }

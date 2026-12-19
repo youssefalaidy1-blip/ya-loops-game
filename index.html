@@ -652,7 +652,7 @@ do {
     cin >> choice;
 } while (choice ____ 0);`,options:["==","!=","<",">"],answer:1,
 exp:"القائمة بتفضل تظهر طول ما الاختيار مش صفر. أول ما يختار 0 الشرط يبقى غلط ونخرج."},
-{type:"code",title:"اكتب قائمة (Menu) بـ do-while و switch",text:"اعرض اختيارات 1 و 2 و 0 للخروج، اقرأ choice، ونفذ بـ switch، وكرر لحد الخروج.",checks:[["do"],["switch"],["case"],["while"],["choice"],["choice!=0","choice != 0"]],loopPrint:true,
+{type:"code",title:"اكتب قائمة (Menu) بـ do-while و switch",text:"اعرض اختيارات 1 و 2 و 0 للخروج، اقرأ choice، ونفذ بـ switch، وكرر لحد الخروج.",checks:[["do"],["switch"],["case"],["while"],["choice"],["re:\\bwhile\\s*\\(\\s*(?:choice\\s*(?:!=\\s*0\\s*)?|0\\s*!=\\s*choice\\s*)\\)"]],loopPrint:true,
 model:`int choice;
 do {
     cout << "1-Say Hi  2-Say Bye  0-Exit: ";
@@ -932,7 +932,7 @@ cout << a[1][2];`,options:["3","5","6","4"],answer:2,exp:"الصف التاني 
 {type:"fill",title:"أكمل: امشِ على كل عناصر مصفوفة 10",code:`for (int i = 0; i ____ 10; i++)`,options:["<=", "<", ">", "=="],answer:1,exp:"i < 10 يعني من 0 لـ 9، عشر خانات بالظبط."},
 {type:"guess",title:"إيه الخطر هنا؟",code:`int a[3] = {1,2,3};
 cout << a[3];`,options:["يطبع 3","خروج برّه حدود المصفوفة","يطبع 0 دايمًا","خطأ ترجمة أكيد"],answer:1,exp:"a[3] برّه المصفوفة، سلوك غير مضمون وممكن يبوّظ البرنامج."},
-{type:"code",title:"اكتب كود: مجموع 5 أرقام في مصفوفة",text:"عرّف int a[5] بقيم، واجمع عناصرها بـ for في sum واطبعه.",checks:[["a[5]"],["for"],["sum"],["cout"],["a[i]"]],model:`int main() {
+{type:"code",title:"اكتب كود: مجموع 5 أرقام في مصفوفة",text:"عرّف int a[5] بقيم، واجمع عناصرها بـ for في sum واطبعه.",checks:[["a[5]"],["for"],["sum"],["cout"],["re:(?:\\bsum\\s*(?:\\+=|=\\s*sum\\s*\\+)\\s*a\\s*\\[\\s*[a-z_]\\w*\\s*\\]|\\bfor\\s*\\(\\s*(?:const\\s+)?(?:int|double|float|auto)\\s*&?\\s*([a-z_]\\w*)\\s*:\\s*a\\s*\\)[\\s\\S]*?\\bsum\\s*(?:\\+=|=\\s*sum\\s*\\+)\\s*\\1\\b)"]],model:`int main() {
     int a[5] = {1, 2, 3, 4, 5};
     int sum = 0;
     for (int i = 0; i < 5; i++)
@@ -976,7 +976,7 @@ int main() {
         cout << s[i];
     return 0;
 }`,exp:"بنبدأ من آخر حرف (الطول ناقص واحد) وننقص لحد صفر."},
-{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for","while"],["count"],["cout"],["!=' '","!= ' '"]],model:`#include <iostream>
+{type:"code",title:"اكتب كود: عدّ حروف نص من غير مسافات",text:"اقرأ سطر بـ getline، وعدّ الحروف اللي مش مسافة في count واطبعه.",checks:[["getline"],["for","while"],["count"],["cout"],["re:(?:[a-z_]\\w*\\s*\\[\\s*[a-z_]\\w*\\s*\\]\\s*!=\\s*(?:' '|32\\b)|\\b32\\s*!=\\s*[a-z_]\\w*\\s*\\[)"]],model:`#include <iostream>
 #include <string>
 using namespace std;
 int main() {
@@ -1128,7 +1128,7 @@ v.push_back(1); v.push_back(2); v.pop_back();
 cout << v.size();`,options:["2","1","0","3"],answer:1,exp:"زودنا اتنين وشيلنا واحد، فاضل واحد."},
 {type:"fill",title:"أكمل: لوب مختصرة على vector",code:`for (int x ____ v) cout << x;`,options:[":","in","=",";"],answer:0,exp:"for (int x : v) بيمشي على كل عنصر."},
 {type:"guess",title:"sort محتاجة أنهي مكتبة؟",code:`sort(v.begin(), v.end());`,options:["<string>","<algorithm>","<map>","<cmath>"],answer:1,exp:"sort موجودة في <algorithm>."},
-{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for","while"],["sum"],["cout"],["sum += g","sum+=g","sum = sum + g"]],model:`#include <iostream>
+{type:"code",title:"اكتب كود: درجات طلاب بـ vector",text:"حط درجات في vector، واحسب مجموعها بلوب مختصرة واطبعه.",checks:[["vector"],["for","while"],["sum"],["cout"],["re:(?:\\bfor\\s*\\(\\s*(?:const\\s+)?(?:int|double|float|auto)\\s*&?\\s*([a-z_]\\w*)\\s*:[^)]*\\)[\\s\\S]*?\\bsum\\s*(?:\\+=|=\\s*sum\\s*\\+)\\s*\\1\\b|\\bsum\\s*(?:\\+=|=\\s*sum\\s*\\+)\\s*(?:[a-z_]\\w*\\s*\\[\\s*[a-z_]\\w*\\s*\\]|g\\b))"]],model:`#include <iostream>
 #include <vector>
 using namespace std;
 int main() {
@@ -1162,7 +1162,7 @@ while (i <= 4) { sum += i; i++; }
 cout << sum;`,options:["4","10","6","0"],answer:1,exp:"1+2+3+4=10."},
 {type:"fill",title:"أكمل: زوجي ولا فردي",code:`if (n % 2 ____ 0) cout << "even";`,options:["=","==","!=","<"],answer:1,exp:"المقارنة بـ ==."},
 {type:"guess",title:"هيتطبع إيه؟",code:`cout << 7 / 2 << " " << 7 % 2;`,options:["3.5 1","3 1","3 0","4 1"],answer:1,exp:"قسمة int بتقص الكسر: 3، والباقي 1."},
-{type:"code",title:"اكتب كود: عدّ من 1 لـ n بـ while",text:"اقرأ n واطبع الأرقام من 1 لـ n بـ while.",checks:[["while"],["cin"],["cout"],["i++"],["cout << i","cout<<i"]],loopPrint:true,model:`int main() {
+{type:"code",title:"اكتب كود: عدّ من 1 لـ n بـ while",text:"اقرأ n واطبع الأرقام من 1 لـ n بـ while.",checks:[["while"],["cin"],["cout"],["re:(?:\\bi\\s*(?:\\+\\+|\\+=\\s*1\\b|=\\s*i\\s*\\+\\s*1\\b)|\\+\\+\\s*i\\b)"],["cout << i","cout<<i"]],loopPrint:true,model:`int main() {
     int n, i = 1;
     cin >> n;
     while (i <= n) {
@@ -1213,7 +1213,7 @@ cout << max;`,options:["4","8","6","2"],answer:1,exp:"الأكبر 8."},
 {type:"guess",title:"هيتطبع إيه؟",code:`string s = "code";
 cout << s[3] << s.length();`,options:["e4","d4","e3","c4"],answer:0,exp:"s[3] هي e والطول 4."},
 {type:"fill",title:"أكمل: دالة ترجع double",code:`____ avg(int a, int b) { return (a + b) / 2.0; }`,options:["void","double","int","char"],answer:1,exp:"نوع الرجوع double عشان المتوسط ممكن يكون عشري."},
-{type:"code",title:"اكتب دالة تجمع مصفوفة",text:"دالة sumArray تاخد مصفوفة وحجمها وترجع المجموع، وجرّبها واطبع.",checks:[["sumarray"],["for","while"],["return"],["cout"],["sum += a[i]","sum+=a[i]"]],model:`int sumArray(int a[], int n) {
+{type:"code",title:"اكتب دالة تجمع مصفوفة",text:"دالة sumArray تاخد مصفوفة وحجمها وترجع المجموع، وجرّبها واطبع.",checks:[["sumarray"],["for","while"],["return"],["cout"],["re:([a-z_]\\w*)\\s*(?:\\+=|=\\s*\\1\\s*\\+)\\s*a\\s*\\[\\s*[a-z_]\\w*\\s*\\]"]],model:`int sumArray(int a[], int n) {
     int sum = 0;
     for (int i = 0; i < n; i++)
         sum += a[i];
@@ -1456,6 +1456,9 @@ function stripCommentsAndStrings(src){
 }
 function countCheck(raw,norm,alt){
   const a=alt.toLowerCase().trim();
+  /* بديل يبدأ بـ re: يعني regex على الكود (حروف صغيرة)، عشان نقبل أي اسم متغير
+     في العملية المطلوبة من غير ما نقبل عملية غلط زي sum++ أو sum+=i */
+  if(a.startsWith("re:")){const m=raw.match(new RegExp(a.slice(3),"g"));return m?m.length:0;}
   if(/^[a-z]+$/.test(a)){const m=raw.match(new RegExp("\\b"+a+"\\b","g"));return m?m.length:0;}
   const na=normalize(a);if(!na)return 0;
   return norm.split(na).length-1;
@@ -1816,7 +1819,7 @@ function finishLevel(completed){
     ${confetti}<div class="big">${!completed?"💔":passed?(last?"🏆":"🎉"):"💪"}</div>
     <h2>${!completed?"خلصت القلوب!":passed?(last?"خلصت اللعبة كلها يا بطل!":"أحسنت! فتحت المستوى اللي بعده"):"قربت! محتاج ٥٠٪ على الأقل"}</h2>
     <div class="stars" style="font-size:34px">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
-    <p>نتيجتك: <b style="color:#fff">${cur.score} / ${displayMax}</b> نقطة (${Math.min(100,Math.round(pct*100))}٪)<br>
+    <p>نتيجتك: <b style="color:#fff">${cur.score} / ${displayMax}</b> نقطة (${Math.min(100,Math.round(cur.score/displayMax*100))}٪)<br>
     إجابات صح: ${cur.correct} من ${completed?lv.qs.length:Math.max(cur.answeredCount||0,cur.correct)}${completed?"":" أسئلة جاوبتها"} · قلوب باقية: ${"❤️".repeat(Math.max(cur.hearts,0))||"—"}</p>
     ${mistakes}
     <div class="actions" style="justify-content:center">

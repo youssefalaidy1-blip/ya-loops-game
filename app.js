@@ -633,7 +633,7 @@ int main() {
     cout << s.name << " " << s.grade;
     return 0;
 }`,exp:"الـ struct جمع الاسم والدرجة في نوع واحد."},
-{type:"code",title:"اكتب class لمستطيل يحسب مساحته",text:"كلاس Rectangle فيه width و height ودالة area ترجع المساحة، وجرّبه واطبع.",checks:[["class"],["rectangle"],["area()"],["return"],["cout"],["re:(?:this\\s*->\\s*)?(?:width\\s*\\*\\s*(?:this\\s*->\\s*)?height|height\\s*\\*\\s*(?:this\\s*->\\s*)?width)"]],model:`#include <iostream>
+{type:"code",title:"اكتب class لمستطيل يحسب مساحته",text:"كلاس Rectangle فيه width و height ودالة area ترجع المساحة، وجرّبه واطبع.",checks:[["class"],["rectangle"],["area()"],["return"],["cout"],["rectarea"]],model:`#include <iostream>
 using namespace std;
 class Rectangle {
 public:
@@ -936,6 +936,10 @@ function missingName(group){
   if(joined.includes("count|c|"))return "زيادة العدّاد";
   if(joined.includes("while")&&joined.includes("choice"))return "شرط استمرار اللوب لحد الخروج";
   if(joined.includes("cout <<"))return "طباعة العدّاد جوه اللوب";
+  if(has("rectarea")||(joined.includes("width")&&joined.includes("height")))return "ضرب العرض في الارتفاع لحساب المساحة";
+  if(joined.includes("isspace"))return "فحص إن الحرف مش مسافة";
+  if(joined.includes("\\1")&&joined.includes("a\\s*"))return "جمع عناصر المصفوفة في المجموع";
+  if(joined.includes("(?:i|j|k)"))return "زيادة العدّاد خطوة كل دورة (i++)";
   if(joined.startsWith("re:"))return "خطوة مطلوبة في الحل";
   if(has("*"))return "علامة النجمة * في الطباعة أو الحساب";
   if(has("%"))return "عملية باقي القسمة %";
@@ -1005,7 +1009,7 @@ function resetProgress(){if(confirm("متأكد؟ هيتمسح تقدمك ونج
 function quitLevel(){if(cur&&(cur.idx>0||cur.answeredCount>0||cur.score>0)&&!confirm("تخرج من المستوى؟ المحاولة الحالية هتضيع."))return;stopTimer();renderHome();}
 
 function startLevel(i){
-  cur={level:i,idx:0,score:0,hearts:3,streak:0,correct:0,answeredCount:0,wrong:[],answered:false,selected:-1,codeChecked:false,timerId:null,timeLeft:60};
+  cur={level:i,idx:0,score:0,hearts:3,streak:0,correct:0,answeredCount:0,wrong:[],answered:false,selected:-1,codeChecked:false,timerId:null,timeLeft:60,timerOn:$("timerToggle").checked};
   $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
   window.scrollTo({top:0});renderQ();
 }
@@ -1124,8 +1128,35 @@ function stripCommentsAndStrings(src){
   }
   return out;
 }
+/* مساحة المستطيل: ضرب العرض في الارتفاع مباشرة، أو بعد تخزينهم
+   في متغيرين وسيطين (double w = width; double h = height; return w * h;).
+   بنتتبع آخر قيمة لكل متغير قبل الضرب، فـ w=width وبعدها w=height
+   أو ضرب متغيرين مالهمش علاقة بالعرض والارتفاع ما بيتحسبش. */
+function countRectArea(raw){
+  const assigns=[];
+  const are=/\b([a-z_]\w*)\s*(?:=(?!=)\s*([^;,}]*)|\(\s*(?:this\s*->\s*)?(width|height)\s*\)|\{\s*(?:this\s*->\s*)?(width|height)\s*\})/g;let m;
+  while((m=are.exec(raw))){
+    if(raw[m.index-1]===".")continue; /* r.width = 4 مش متغير وسيط */
+    const rhs=m[2]!==undefined?m[2].trim().match(/^\(?\s*(?:this\s*->\s*)?(width|height)\s*\)?$/):null;
+    assigns.push({name:m[1],value:m[3]||m[4]||(rhs?rhs[1]:null),index:m.index});
+  }
+  const resolve=(name,at)=>{
+    if(name==="width"||name==="height")return name;
+    let value=null;
+    for(const a of assigns){if(a.index>=at)break;if(a.name===name)value=a.value;}
+    return value;
+  };
+  const mre=/(?:this\s*->\s*)?\(?\s*\b([a-z_]\w*)\b\s*\)?\s*\*\s*(?:this\s*->\s*)?\(?\s*\b([a-z_]\w*)\b/g;
+  let count=0;
+  while((m=mre.exec(raw))){
+    const a=resolve(m[1],m.index),b=resolve(m[2],m.index);
+    if((a==="width"&&b==="height")||(a==="height"&&b==="width"))count++;
+  }
+  return count;
+}
 function countCheck(raw,norm,alt){
   const a=alt.toLowerCase().trim();
+  if(a==="rectarea")return countRectArea(raw);
   /* بديل يبدأ بـ re: يعني regex على الكود (حروف صغيرة)، عشان نقبل أي اسم متغير
      في العملية المطلوبة من غير ما نقبل عملية غلط زي sum++ أو sum+=i */
   if(a.startsWith("re:")){const m=raw.match(new RegExp(a.slice(3),"g"));return m?m.length:0;}
@@ -1324,7 +1355,7 @@ function validateCode(q,source){
   }
 
   /* المتغير المطلوب لازم يُستخدم، مش يتعرف ويتساب */
-  const skipWords=new Set(["string","char","double","float","int","bool","cin","cout","endl","pow","for","while","do","if","else","switch","case","break","default","return","using","namespace","getline","struct","class","vector","map","public","private"]);
+  const skipWords=new Set(["string","char","double","float","int","bool","cin","cout","endl","pow","for","while","do","if","else","switch","case","break","default","return","using","namespace","getline","struct","class","vector","map","public","private","rectarea"]);
   const idents=[...new Set(chosenFlat.filter(a=>/^[a-z][a-z0-9]*$/.test(a)&&!skipWords.has(a)))];
   for(const v of idents)
     if(wordCount(raw,v)<2)problems.push("المتغير "+v+" مذكور مرة واحدة بس، لازم تستخدمه في الحل والطباعة أو الحساب.");
@@ -1474,6 +1505,11 @@ function nextQ(){
 function finishLevel(completed){
   stopTimer();
   const lv=LEVELS[cur.level],max=maxScore(lv),pct=cur.score/max;
+  /* المقام المعروض يشمل بونص المؤقت لما يكون شغال (900+240=1140)،
+     والحكم والنجوم على الأساسي 900 عشان البونص يفضل مكافأة مش شرط. */
+  const timerOn=cur.timerOn!==undefined?cur.timerOn:$("timerToggle").checked;
+  const displayMax=timerOn?max+30*lv.qs.length:max;
+  const displayPct=cur.score/displayMax;
   const passed=completed&&pct>=0.5;
   const stars=!passed?0:pct>=0.9?3:pct>=0.75?2:1;
   if(completed){
@@ -1490,8 +1526,8 @@ function finishLevel(completed){
     ${confetti}<div class="big">${!completed?"💔":passed?(last?"🏆":"🎉"):"💪"}</div>
     <h2>${!completed?"خلصت القلوب!":passed?(last?"خلصت اللعبة كلها يا بطل!":"أحسنت! فتحت المستوى اللي بعده"):"قربت! محتاج ٥٠٪ على الأقل"}</h2>
     <div class="stars" style="font-size:34px">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
-    <p>نتيجتك: <b style="color:#fff">${cur.score} / ${max}</b> نقطة (${Math.min(100,Math.round(pct*100))}٪)<br>
-    إجابات صح: ${cur.correct} من ${completed?lv.qs.length:Math.max(cur.answeredCount||0,cur.correct)}${completed?"":" أسئلة جاوبتها"} · قلوب باقية: ${"❤️".repeat(Math.max(cur.hearts,0))||"—"}</p>
+    <p>نتيجتك: <b style="color:#fff">${cur.score} / ${displayMax}</b> نقطة (${Math.min(100,Math.round(displayPct*100))}٪)<br>
+    إجابات صح: ${cur.correct} من ${completed?lv.qs.length:Math.max(cur.answeredCount||0,cur.correct)}${completed?"":" أسئلة جاوبتها"} · قلوب باقية: ${"❤️".repeat(Math.max(cur.hearts,0))||"—"}${timerOn?`<br><small>النجاح والنجوم بيتحسبوا على الأساسي ${max}، وبونص المؤقت زيادة فوقه.</small>`:""}</p>
     ${mistakes}
     <div class="actions" style="justify-content:center">
       <button class="btn ghost" onclick="shareResult()">📤 شارك نتيجتك</button>

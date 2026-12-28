@@ -1,0 +1,6 @@
+/* Arabic/English toggle (separate file) */
+.lang-toggle-btn{background:var(--card2)!important;color:var(--silver)!important;border:1px solid var(--line)!important;box-shadow:none!important;padding:9px 16px!important;border-radius:999px!important;font-size:14px;white-space:nowrap}
+html[dir="ltr"] .level,html[dir="ltr"] .en-level,html[dir="ltr"] .vid-card,html[dir="ltr"] .en-lesson{text-align:left}
+html[dir="ltr"] .opt,html[dir="ltr"] .en-quiz-opt{text-align:left}
+html[dir="ltr"] .mistakes{text-align:left}
+html[dir="ltr"] .install-card{text-align:left}

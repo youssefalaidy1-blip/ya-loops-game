@@ -1,0 +1,11 @@
+/* Dhikr / istighfar card (separate file) */
+.dhikr-card{margin:22px auto 4px;max-width:720px;text-align:center;background:linear-gradient(160deg,rgba(245,197,24,.10),var(--card));border:1px solid rgba(245,197,24,.45);border-radius:var(--radius);padding:20px 18px;transition:opacity .5s}
+.dhikr-card.is-fading{opacity:.15}
+.dhikr-title{color:var(--gold);font-weight:1000;letter-spacing:1px;font-size:15px}
+.dhikr-text{font-size:clamp(20px,4vw,27px);font-weight:900;line-height:1.9;margin:10px 0 4px;color:#fff}
+.dhikr-source{color:var(--muted);font-size:13.5px;font-weight:700;min-height:20px}
+.dhikr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dhikr-count-btn{background:linear-gradient(135deg,#b45309,#92400e);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:1000;box-shadow:0 10px 26px rgba(245,197,24,.18);transition:.15s}
+.dhikr-count-btn:active{transform:scale(.96)}
+.dhikr-next-btn{background:var(--card2);color:var(--silver);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:900}
+.dhikr-reset{background:none;border:0;color:var(--muted);font-weight:800;font-size:13px;text-decoration:underline}

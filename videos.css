@@ -1,0 +1,16 @@
+/* C++ lesson videos section + player (separate file) */
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.vid-card{text-align:right;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:#fff;position:relative;overflow:hidden;transition:.15s;width:100%}
+.vid-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.vid-card .num{position:absolute;inset-inline-end:14px;top:6px;font-size:46px;font-weight:1000;color:rgba(255,255,255,.06)}
+.vid-card .play{font-size:30px}
+.vid-card h3{margin:8px 0 4px;font-size:17px;line-height:1.6}
+.vid-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75}
+.vid-modal{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+.vid-modal.open{display:flex}
+.vid-box{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);max-width:860px;width:100%;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.7);max-height:94vh;overflow:auto}
+.vid-box h3{margin:0 0 4px;font-size:20px;line-height:1.6}
+.vid-box .goal{color:var(--muted);line-height:1.85;margin:0 0 10px}
+.vid-box video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+.vid-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vid-actions .btn{flex:1;min-width:130px}

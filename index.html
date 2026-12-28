@@ -15,6 +15,11 @@
 <title>YA C++&lrm; | تعلم C++&lrm; من الصفر بطريقة سهلة — Youssef Alaidy</title>
 <meta name="description" content="تعلم C++ من الصفر بالعربي وبطريقة سهلة: شرح هادي من الأول، وبعده أسئلة وتدريب على كل المواضيع — Youssef Alaidy">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="videos.css">
+<link rel="stylesheet" href="dhikr.css">
+<link rel="stylesheet" href="i18n.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="wrap">
@@ -24,6 +29,9 @@
       <span><b>YA <span style="color:var(--red2)"><bdi dir="ltr">C++</bdi></span></b><small>برمجة ببساطة 💻</small></span>
     </a>
     <div class="top-actions">
+      <button class="btn en-open-btn" type="button" onclick="openEnglish()">🇬🇧 كورس إنجليزي</button>
+      <button class="btn lang-toggle-btn" id="langToggleBtn" type="button" onclick="toggleLang()">🇬🇧 EN</button>
+      <button class="btn theme-toggle-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()">☀️ فاتح</button>
       <button class="btn" id="installBtn" type="button">📲 ثبّت التطبيق</button>
       <a class="badge" href="https://t.me/youssef_alaidy" target="_blank" rel="noopener"><span class="dot"></span>Youssef Alaidy&nbsp;·&nbsp;@youssef_alaidy</a>
     </div>
@@ -43,6 +51,7 @@
       <div class="controls">
         <label class="switch"><input type="checkbox" id="timerToggle"> ⏱️ مؤقّت ٦٠ ثانية لكل سؤال (اختياري)</label>
         <a class="btn" href="#reviewSection" style="text-decoration:none">📚 ابدأ الشرح من الأول</a>
+        <button class="btn en-open-btn" type="button" onclick="openEnglish()">🇬🇧 كورس إنجليزي من الصفر</button>
         <button class="btn ghost" onclick="resetProgress()">↺ تصفير التقدم</button>
       </div>
     </section>
@@ -311,6 +320,9 @@ sort(v.begin(), v.end()); // 1 2 3</pre>
   <!-- RESULT -->
   <main id="result" class="hidden"><div class="qcard result" id="resultCard"></div></main>
 
+  <!-- ENGLISH COURSE (rendered by english.js) -->
+  <main id="english" class="hidden"></main>
+
   <footer>
     صُنعت بواسطة <b style="color:#fff">Youssef Alaidy</b> ·
     <a href="https://t.me/youssef_alaidy" target="_blank" rel="noopener">تيليجرام @youssef_alaidy ✈️</a><br>
@@ -321,6 +333,14 @@ sort(v.begin(), v.end()); // 1 2 3</pre>
 </div>
 
 <script src="app.js"></script>
+<script src="english-data.js"></script>
+<script src="english.js"></script>
+<script src="cpp-videos-data.js"></script>
+<script src="videos.js"></script>
+<script src="dhikr.js"></script>
+<script src="i18n-data.js"></script>
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
 
 <div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <div class="install-card">

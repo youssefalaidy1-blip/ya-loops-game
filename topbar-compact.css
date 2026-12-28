@@ -1,21 +1,43 @@
 /* Compact top bar on narrow phones (separate file).
-   At 360px the 4 buttons (course / EN / theme / install) wrapped into
-   3 rows. Keep brand + buttons in at most 2 rows: smaller buttons,
-   tighter gaps, badge hidden, install text kept short by size. */
+   At 360px a normal (not-installed) visitor still sees the install
+   button, so the header used to wrap into 3 rows / ~134px.
+   Layout: brand on one side, the 4 buttons as a tight 2x2 grid on
+   the other — header stays 2 button-rows tall (~78px) for everyone,
+   installed or not, with no horizontal overflow. */
 @media (max-width: 560px) {
-  .topbar { gap: 6px; padding: 8px 10px; }
-  .brand { gap: 8px; }
-  .brand img { width: 38px; height: 38px; border-radius: 11px; }
-  .brand b { font-size: 16px; }
-  .top-actions { gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
-  .top-actions .btn {
-    padding: 8px 10px; font-size: 13px; border-radius: 11px;
-    white-space: nowrap; line-height: 1.2;
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
   }
-  #installBtn { padding: 8px 10px; font-size: 13px; }
+  .brand { gap: 7px; min-width: 0; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .brand b { font-size: 15px; white-space: nowrap; }
+  .brand small { display: none; }
+  .top-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    min-width: 0;
+  }
+  .top-actions .btn, #installBtn {
+    padding: 6px 7px;
+    font-size: 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+    line-height: 1.25;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .badge { display: none; }
 }
 @media (max-width: 380px) {
-  .top-actions .btn { padding: 7px 8px; font-size: 12.5px; }
-  .brand b { font-size: 15px; }
+  .topbar { gap: 6px; padding: 6px 8px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand b { font-size: 13.5px; }
+  .top-actions { gap: 4px; }
+  .top-actions .btn, #installBtn { padding: 5px 5px; font-size: 11.5px; }
 }

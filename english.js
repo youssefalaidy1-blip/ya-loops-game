@@ -48,15 +48,13 @@ function renderEnglishHome() {
     <div class="en-hero">
       <div style="font-size:52px">🇬🇧</div>
       <h2>كورس <span class="blue">English</span> من الصفر</h2>
-      <p class="en-sub">إنجليزي ببساطة وبالعربي: ${EN_LEVELS.length} مستويات، ${enTotalLessons()} درس بفيديو شرح ونطق،
-      و${enTotalQuiz()} سؤال تدريبي. امشِ بالترتيب: شوف فيديو الدرس، اقرا الكلمات وكرر النطق، وبعد دروس المستوى حل الاختبار.</p>
+      <p class="en-sub">${EN_LEVELS.length} مستويات · ${enTotalLessons()} درس بفيديو ونطق · ${enTotalQuiz()} سؤال. امشِ بالترتيب.</p>
       <div class="en-stats">
         <div class="stat"><b>${totalScore}</b><span>🏆 مجموع نقاطك</span></div>
         <div class="stat"><b>${doneLessons} / ${enTotalLessons()}</b><span>📚 دروس خلصتها</span></div>
         <div class="stat"><b>${enTotalQuiz()}</b><span>❓ سؤال تدريبي</span></div>
       </div>
       <div class="en-actions" style="justify-content:center">
-        <button class="btn ghost" onclick="closeEnglish()">← رجوع لكورس C++</button>
         <button class="btn ghost" onclick="enReset()">↺ تصفير تقدم الإنجليزي</button>
       </div>
     </div>
@@ -88,7 +86,7 @@ function openEnLevel(i) {
   enEl("english").innerHTML = `
     <button class="btn ghost en-back" onclick="renderEnglishHome();window.scrollTo({top:0})">← كل المستويات</button>
     <h2 class="section-title">${lv.icon} ${enEsc(lv.name)}</h2>
-    <p class="section-sub">${enMix(lv.desc)} شوف الدروس بالترتيب، وبعدين حل الاختبار عشان تفتح المستوى اللي بعده.</p>
+    <p class="section-sub">${enMix(lv.desc)}</p>
     <div class="en-lessons">
       ${lv.lessons.map((ls, j) => `
         <button class="en-lesson" onclick="openEnLesson(${i},${j})">
@@ -99,7 +97,7 @@ function openEnLevel(i) {
     </div>
     <div class="en-card" style="text-align:center">
       <h3>📝 اختبار المستوى</h3>
-      <p class="en-sub">${lv.quiz.length} أسئلة على دروس المستوى. هات ٥٠٪ على الأقل عشان تفتح المستوى اللي بعده، و٩٠٪ يعني ٣ نجوم ⭐</p>
+      <p class="en-sub">${lv.quiz.length} أسئلة · ٥٠٪ تفتح اللي بعده · ٩٠٪ = ٣ نجوم ⭐</p>
       <div class="en-actions" style="justify-content:center">
         <button class="btn en-btn-blue" onclick="startEnQuiz(${i})">ابدأ الاختبار ▶</button>
       </div>

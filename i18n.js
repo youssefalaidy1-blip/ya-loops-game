@@ -7,7 +7,6 @@
   const KEY = "ya_lang";
   const EXTRA = {
     "🎬 فيديوهات الشرح — درس لكل مستوى": "🎬 Lesson Videos — One per Level",
-    "← رجوع لكورس C++": "← Back to the C++ Course",
     "↺ تصفير تقدم الإنجليزي": "↺ Reset English Progress",
     "← كل المستويات": "← All Levels",
     "← دروس المستوى": "← Level Lessons",

@@ -992,7 +992,9 @@ function renderHome(){
   $("home").classList.remove("hidden");$("game").classList.add("hidden");$("result").classList.add("hidden");
   const total=Object.values(save.best).reduce((a,b)=>a+b,0);
   $("totalScore").textContent=total;
-  $("doneLevels").textContent=Object.keys(save.best).length+" / "+LEVELS.length;
+  /* «مستويات خلصتها» = الناجحة بس (نجمة واحدة على الأقل)، مش المحاولات:
+     save.best بيتسجل حتى لو المستوى فشل، وsave.stars ما بيزيدش غير عند النجاح. */
+  $("doneLevels").textContent=LEVELS.reduce((n,_,i)=>n+((parseInt(save.stars[i])||0)>=1?1:0),0)+" / "+LEVELS.length;
   $("totalQuestions").textContent=LEVELS.reduce((a,l)=>a+l.qs.length,0);
   $("levels").innerHTML=LEVELS.map((lv,i)=>{
     const locked=i+1>save.unlocked, st=Math.max(0,Math.min(3,parseInt(save.stars[i])||0)), best=save.best[i];

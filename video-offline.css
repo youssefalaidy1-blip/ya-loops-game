@@ -1,0 +1,11 @@
+/* Offline video notice (separate file): videos are network-only, so show a
+   clear message inside the player instead of an empty box when offline. */
+.vid-offline-wrap{position:relative}
+.vid-offline-wrap>video{display:block;width:100%}
+.vid-offline-msg{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  text-align:center;padding:18px;border-radius:14px;
+  background:rgba(7,7,8,.88);color:#fff;font-weight:800;line-height:1.9;font-size:16px;
+}
+.vid-offline-wrap.is-offline .vid-offline-msg{display:flex}
+.vid-offline-msg small{display:block;color:var(--silver,#c9ccd1);font-weight:600;font-size:13.5px}

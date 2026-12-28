@@ -1,7 +1,7 @@
 "use strict";
 /* ===== C++ lesson videos (data in cpp-videos-data.js: CPP_VIDEOS) =====
    Injects a videos section into the home page + a player modal.
-   One video per level (18), same order as the levels. */
+   One video per level (24), same order as the levels. */
 (function () {
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -16,7 +16,7 @@
     sec.id = "cppVideos";
     sec.innerHTML = `
       <h2 class="section-title">🎬 فيديوهات الشرح — درس لكل مستوى</h2>
-      <p class="section-sub">١٨ فيديو بيغطوا <bdi dir="ltr">C++</bdi> كلها بنفس ترتيب المستويات: شوف فيديو الدرس الأول، وبعدين حل أسئلة مستواه تحت. الفكرة بسيطة!</p>
+      <p class="section-sub">٢٤ فيديو بيغطوا <bdi dir="ltr">C++</bdi> كلها بنفس ترتيب المستويات: شوف فيديو الدرس الأول، وبعدين حل أسئلة مستواه تحت. الفكرة بسيطة!</p>
       <div class="vid-grid">
         ${CPP_VIDEOS.map((v, i) => `
           <button class="vid-card" type="button" onclick="openCppVideo(${i})">

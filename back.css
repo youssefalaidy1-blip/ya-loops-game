@@ -1,0 +1,29 @@
+/* ===== Back-to-C++ button (shown only inside the English course) ===== */
+.back-to-cpp{
+  position:fixed;
+  inset-inline-start:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:90;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 22px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--red2,#ff2a1f),var(--red,#e10600));
+  color:#fff;
+  font-size:17px;
+  font-weight:900;
+  line-height:1;
+  box-shadow:0 14px 34px rgba(225,6,0,.45),0 4px 12px rgba(0,0,0,.35);
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease;
+}
+.back-to-cpp:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(225,6,0,.55),0 6px 14px rgba(0,0,0,.35)}
+.back-to-cpp:active{transform:translateY(0) scale(.97)}
+.back-to-cpp:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.back-to-cpp[hidden]{display:none!important}
+.back-to-cpp .back-arrow{font-size:20px;line-height:1}
+@media (max-width:520px){
+  .back-to-cpp{inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:13px 18px;font-size:16px}
+}

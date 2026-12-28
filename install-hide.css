@@ -1,0 +1,13 @@
+/* Hide the install button once the app is installed (separate file).
+   Inside the installed app (standalone/fullscreen/minimal-ui) the button
+   is useless and was keeping the sticky header a whole row taller on
+   narrow phones. The media query hides it before first paint (no flash);
+   install-hide.js adds .app-installed for the appinstalled event and for
+   browser tabs opened after installing. */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  #installBtn { display: none !important; }
+}
+html.app-installed #installBtn,
+#installBtn.install-hidden {
+  display: none !important;
+}
